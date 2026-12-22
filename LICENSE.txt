@@ -1,0 +1,16 @@
+The Last Shelter: 99 Days
+Copyright (c) 2026 Muhammad Muneeb. All rights reserved.
+
+You may play this game in your browser at the addresses where Muhammad Muneeb publishes it.
+Without his written permission you may not copy, re-host, re-upload, sell, translate, modify,
+decompile or make other versions of the game, its code, story, text, sound or images, or put it
+inside another website or app.
+
+This licence does not cover the following parts, which belong to others and keep their own licences:
+
+- People and animals (folder "people"): Microsoft Rocketbox, MIT licence, see people/LICENSE.txt
+- three.js: MIT licence, copyright (c) three.js authors
+- supabase-js: MIT licence, copyright (c) Supabase
+- Barlow and Barlow Condensed fonts: SIL Open Font License 1.1, copyright the Barlow Project Authors
+
+Permission requests: https://github.com/Muneeb487/last-shelter/issues
