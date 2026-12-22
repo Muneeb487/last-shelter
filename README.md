@@ -1,0 +1,5 @@
+# The Last Shelter: 99 Days
+
+A third-person 3D survival game that runs in the browser. Play it here: https://muneeb487.github.io/last-shelter/
+
+This repository holds the finished build that the page serves. The game installs as an app and works without internet after the first visit.
