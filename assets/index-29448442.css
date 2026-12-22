@@ -46,3 +46,4 @@
 #ui #dot.gun.hit:before,#ui #dot.gun.hit:after{left:calc(50% - 10px);top:calc(50% - 1px)}
 #tV{right:242px;bottom:162px;width:44px;height:44px}#tV svg{width:24px;height:24px}#tV span{display:none}#tV.held{background:var(--ember);color:#1d1405}
 #ui:not(.touchy) #tbar{display:none}
+#menu h1 .mk{display:inline-block;height:.86em;width:auto;margin:0 .14em -.1em 0;filter:drop-shadow(0 4px 18px #000a)}#load svg{display:block;height:min(26vh,200px);margin:auto}

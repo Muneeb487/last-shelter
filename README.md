@@ -1,4 +1,4 @@
-# The Last Shelter: 99 Days
+# Skarnhold
 
 A third-person 3D survival game that runs in the browser. Play it here: https://muneeb487.github.io/last-shelter/
 
