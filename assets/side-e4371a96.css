@@ -215,4 +215,7 @@
 #fade[data-t]:after{content:attr(data-t);position:absolute;left:0;right:0;top:50%;text-align:center;font:600 22px/1 "Barlow Condensed",sans-serif;color:#cfe0ea}
 /* the pause menu fits a low window */
 @media(max-width:680px) and (min-height:700px){#box.slim .stack{display:grid;grid-template-columns:1fr 1fr;gap:7px}#box.slim .stack .go{grid-column:1/-1}}
+
+#pin{position:absolute;left:0;top:0;width:0;height:0;display:none;pointer-events:none;z-index:3}#pin.on{display:block}#pin svg{position:absolute;left:-20px;top:-23px;width:40px;height:40px;overflow:visible}#pin circle{fill:#0b1620d9;stroke:#ffb52e;stroke-width:2.500}#pin .d{fill:#ffb52e}#pin .ar{fill:#ffb52e;transform-origin:20px 23px}#pin b,#pin span{position:absolute;left:0;transform:translateX(-50%);white-space:nowrap;text-shadow:0 1px 4px #000,0 0 2px #000}#pin b{top:19px;font:700 19px/1 "Barlow Condensed",sans-serif;color:#fff}#pin span{top:39px;font:600 15px/1.1 "Barlow Condensed",sans-serif;color:#ffd58a}#pin.new svg{animation:pn .7s ease-in-out infinite alternate}@keyframes pn{to{scale:1.35}}
+.touchy #pin span{display:none}
 #menu h1 .mk{display:inline-block;height:.86em;width:auto;margin:0 .14em -.1em 0;filter:drop-shadow(0 4px 18px #000a)}html.rot,html.rot body{overflow:hidden}html.rot body{position:fixed;left:0;top:0;transform-origin:0 0}#load svg{display:block;height:min(26vw,200px);margin:auto}
