@@ -857,7 +857,7 @@ function fullToggle(){try{if(document.fullscreenElement)return document.exitFull
 /* Net: online deathmatch. Players meet in a Supabase Realtime room, then talk straight to each other over WebRTC data channels.
    If two networks refuse a direct link, their messages go through the room at a lower rate. Each game looks after its own player:
    the shooter says what he hit, the one who was hit takes the damage and announces his own fall. */
-const NETC={url:"https://ouytzbwtfxevqzfxsbza.supabase.co",key:"sb_publishable_FxxY1WZeufupeBEcIeoXug_jRfr_Chr",max:6,goal:15,tgoal:20,time:480};
+const NETC={url:"https://vplppdvsepjwkojlhnto.supabase.co",key:"sb_publishable_hTwXwfHMvfh74MMVYENZjQ_nB3uJNka",max:6,goal:15,tgoal:20,time:480};
 const ROOM0=(/^[A-Za-z]{4}$/.exec(new URLSearchParams(location.search).get("room")||"")||[""])[0].toUpperCase(),ev=(n,p={})=>{try{window.gtag?.("event",n,p)}catch{}};
 const own1=(o,k)=>typeof k==="string"&&Object.hasOwn(o,k),plain=(t,f)=>TA(String(t||"").replace(/[<>&"'`\\]/g,"").trim(),f,16)||f;
 class Net{
