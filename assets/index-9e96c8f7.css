@@ -64,4 +64,10 @@
 .small{font-size:12.5px}
 #ride{position:absolute;left:50%;bottom:26px;transform:translate(-50%);font:700 18px/1 var(--head);text-shadow:0 1px 3px #000;display:none}.riding #ride{display:block}.touchy #ride{bottom:calc(var(--sb) + 14px)}
 .riding #prompt{top:auto;bottom:50px;opacity:.75;font-size:14px}.touchy.riding #prompt{display:none}
+/* the score and the clock are never covered */
+#ui.match #week{display:none}#ui.match #hud #feed{top:96px}#ui.touchy.match #hud #feed,#ui.touchy.match #foe.show~#feed{top:44px}#ui.touchy.match #foe{top:112px}#ui.touchy.match #banner{top:84px}
+#kpop{position:absolute;left:50%;top:calc(50% + 46px);transform:translate(-50%);margin:0;font:700 25px/1 var(--head);color:#ffd27a;text-shadow:0 1px 4px #000;opacity:0;white-space:nowrap}#kpop.go{animation:kpop 1.5s}@keyframes kpop{0%{opacity:0;translate:0 12px}12%,65%{opacity:1;translate:0 0}100%{opacity:0;translate:0 -10px}}
+.riding #tC,.riding #tZ,.riding #tR,.riding #tD,.riding #tG{display:none!important}
+@media(min-width:761px){.chooser>div:first-child{position:sticky;top:0;align-self:start}}.gp+.heroes .lock i{filter:none;opacity:.8}
+.riding:not(.tanker) #tA{display:none!important}
 #menu h1 .mk{display:inline-block;height:.86em;width:auto;margin:0 .14em -.1em 0;filter:drop-shadow(0 4px 18px #000a)}html.rot,html.rot body{overflow:hidden}html.rot body{position:fixed;left:0;top:0;transform-origin:0 0}#load svg{display:block;height:min(26vh,200px);margin:auto}
