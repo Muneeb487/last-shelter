@@ -46,4 +46,14 @@
 #ui #dot.gun.hit:before,#ui #dot.gun.hit:after{left:calc(50% - 10px);top:calc(50% - 1px)}
 #tV{right:242px;bottom:162px;width:44px;height:44px}#tV svg{width:24px;height:24px}#tV span{display:none}#tV.held{background:var(--ember);color:#1d1405}
 #ui:not(.touchy) #tbar{display:none}
-#menu h1 .mk{display:inline-block;height:.86em;width:auto;margin:0 .14em -.1em 0;filter:drop-shadow(0 4px 18px #000a)}#load svg{display:block;height:min(26vh,200px);margin:auto}
+
+/* messages stay small and out of the middle of the picture */
+#week{top:92px;transform:translate(-50%);width:min(430px,80vw);padding:14px 20px}#week h2{font-size:27px;margin:0 0 3px}#week p{font-size:15px;line-height:1.35}
+#ui.touchy #hud #feed div:nth-last-child(n+3){display:none}
+#ui.scoped #hud #feed,#ui.scoped #week,#ui.scoped #banner,#ui.aims #hud #feed{visibility:hidden}
+#ui.touchy #hud #feed div{font-size:13px;line-height:1.25;padding:4px 10px;background:#0c1824b3}#ui.touchy #hud #feed img{width:18px;height:18px}
+#ui.touchy #week{top:max(6px,env(safe-area-inset-top));width:min(330px,42vw);padding:7px 13px}#ui.touchy #week .dim{display:none}#ui.touchy #week h2{font-size:17px;margin:0 0 1px}#ui.touchy #week p{font-size:12.5px;line-height:1.25}
+#ui.touchy #banner{top:58px}#ui.touchy #banner h2{font-size:23px}#ui.touchy #banner p{font-size:13px}
+#ui.touchy #radio{padding:6px 12px;width:min(330px,42vw);font-size:13px;line-height:1.3;background:#0c1824b8}#ui.touchy #radio b{font-size:13px;display:inline;margin-right:6px}
+@media(orientation:landscape){#ui.touchy #hud #feed{top:max(6px,env(safe-area-inset-top));width:min(330px,42vw)}#ui.touchy #foe.show~#feed{top:50px}#ui.touchy #week.show~#hud #feed{top:84px}}
+#menu h1 .mk{display:inline-block;height:.86em;width:auto;margin:0 .14em -.1em 0;filter:drop-shadow(0 4px 18px #000a)}html.rot,html.rot body{overflow:hidden}html.rot body{position:fixed;left:0;top:0;transform-origin:0 0}#load svg{display:block;height:min(26vh,200px);margin:auto}
