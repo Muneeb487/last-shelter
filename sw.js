@@ -9,6 +9,6 @@ self.addEventListener('fetch', (e) => {
     // another app on the same address may have cleared our files: put them back while online
     e.waitUntil(caches.match('./').then((r) => r || fill()).catch(() => {})); 
     // online: newest page, but never wait more than four seconds on a bad connection. Offline: the stored page.
-    return e.respondWith(new Promise((done) => { const kept = () => caches.match('./', { ignoreSearch: true }), slow = setTimeout(() => kept().then((r) => r && done(r)), 4000); fetch(e.request).then((r) => { clearTimeout(slow); r.ok ? done(r) : kept().then((k) => done(k || r)); }, () => { clearTimeout(slow); kept().then((r) => done(r || Response.error())); }); })); }
+    return e.respondWith(new Promise((done) => { const kept = () => caches.match('./', { ignoreSearch: true }), slow = setTimeout(() => kept().then((r) => r && done(r)), 4000); fetch(u.href, { cache: "no-cache" }).then((r) => { clearTimeout(slow); r.ok ? done(r) : kept().then((k) => done(k || r)); }, () => { clearTimeout(slow); kept().then((r) => done(r || Response.error())); }); })); }
   e.respondWith(caches.match(e.request).then((r) => r || fetch(e.request)));
 });

@@ -11,6 +11,9 @@ This licence does not cover the following parts, which belong to others and keep
 - People and animals (folder "people"): Microsoft Rocketbox, MIT licence, see people/LICENSE.txt
 - three.js: MIT licence, copyright (c) three.js authors
 - supabase-js: MIT licence, copyright (c) Supabase
+- Voices in the opening film: spoken by the Kokoro voice model (hexgrad), Apache License 2.0
+- Instruments in the music: FluidR3 GM sound bank, copyright (c) 2000-2002, 2008 Frank Wen, MIT licence.
+  The compositions themselves belong to Muhammad Muneeb.
 - Barlow and Barlow Condensed fonts: SIL Open Font License 1.1, copyright the Barlow Project Authors
 
 Permission requests: https://github.com/Muneeb487/last-shelter/issues
