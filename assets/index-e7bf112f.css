@@ -134,4 +134,9 @@
 #load.gone>*{opacity:0;transition:opacity .12s}
 @media(max-height:560px){#menu .mcol{width:min(560px,64%)}#menu nav .main{width:min(420px,100%)}#menu nav .main small{display:none}#menu nav .main .go small{display:block}}
 #menu{isolation:isolate;z-index:0}
+
+#say{position:absolute;left:50%;bottom:26%;transform:translateX(-50%);width:min(620px,56vw);display:grid;gap:4px;justify-items:center;text-align:center;pointer-events:none;z-index:3}
+#say p{margin:0;padding:3px 10px;background:#08121bb8;color:#f2f7fb;font:500 15px/1.35 var(--body,"Barlow"),sans-serif;border-radius:3px;text-wrap:balance}
+#say b{color:#ffcf7a;font-weight:600;margin-right:2px}
+.touchy #say{bottom:34%;width:min(420px,46vw)}.touchy #say p{font-size:13.5px}
 #menu h1 .mk{display:inline-block;height:.86em;width:auto;margin:0 .14em -.1em 0;filter:drop-shadow(0 4px 18px #000a)}html.rot,html.rot body{overflow:hidden}html.rot body{position:fixed;left:0;top:0;transform-origin:0 0}#load svg{display:block;height:min(26vh,200px);margin:auto}
