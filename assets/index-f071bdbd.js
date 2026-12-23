@@ -1451,7 +1451,7 @@ function dfP(u){const k=u.g.settings.diff in DFN?u.g.settings.diff:"normal";retu
 /* A computer's screen: life and armour with numbers, the weapon in its own box, the mission as a list, and the keys that work right now. */
 const HK={
   hand:[["KeyW KeyA KeyS KeyD","Move"],["ShiftLeft","Run"],["Space","Jump"],["KeyC","Crouch"],["Mouse0","Hit or gather"],["Mouse2","Block"],["WheelUp WheelDown","Change tool"],["KeyE","Pick up, open, talk"],["KeyH","Heal"]],
-  gun:[["Mouse0","Shoot"],["Mouse2","Aim"],["zoom","Aim, then scope"],["KeyN","Scope on or off"],["Digit9 Digit0","Heat, night sight"],["KeyR","Reload"],["WheelUp WheelDown","Change weapon"],["KeyW KeyA KeyS KeyD","Move"],["ShiftLeft","Run"],["KeyC","Crouch"],["KeyQ","Dodge"],["KeyH","Heal"]],
+  gun:[["Mouse0","Shoot"],["Mouse2","Aim"],["zoom","Aim, then scope"],["KeyN","Scope on or off"],["Digit9 Digit0","Heat, night"],["KeyR","Reload"],["WheelUp WheelDown","Change weapon"],["KeyW KeyA KeyS KeyD","Move"],["ShiftLeft","Run"],["KeyC","Crouch"],["KeyQ","Dodge"],["KeyH","Heal"]],
   car:[["DrvF","Faster"],["DrvB","Brake, then reverse"],["DrvL DrvR","Steer"],["mouse","Steer"],["Mouse2","Only look around"],["DrvH","Handbrake"],["DrvE","Get out"]],
   tank:[["DrvF DrvB","Forward, back"],["DrvL DrvR","Turn"],["mouse","Aim the gun"],["Mouse0","Fire"],["DrvH","Brake"],["DrvE","Get out"]]};
 const DRV={DrvF:"KeyW",DrvB:"KeyS",DrvL:"KeyA",DrvR:"KeyD",DrvH:"Space",DrvE:"KeyE"};
@@ -1476,13 +1476,15 @@ bC.prototype.hit=function(code,down){
   a==="KeyE"&&play&&this.taps++;/^Mouse/.test(a)||g.key(a)};
 /** Built-in graphics draw about as many points as they can handle, and the picture is stretched to the window. */
 function fitPx(A,B){if(this.touch||!WEAK||this.q.k4||["high","ultra"].includes(this.settings.quality))return 1;const p=Math.min(devicePixelRatio||1,this.q.px);return Math.min(1,Math.sqrt(1.3e6/(A*B*p*p)))};
-/** The sharpness follows the speed of the machine. It goes down at once, comes back slowly, and does not go back to what was too much a moment ago, because every change is itself a small stop. */
+/** The picture follows the speed of the machine. It judges by the usual frame, not by a single stop while something loads, waits a few seconds after a start, and never goes back to what was too much a moment ago. */
 function paceDesk(A){
-  this.ema=Y(this.ema||1/60,A,.07);if(document.hidden||(this.paceT=(this.paceT||0)+A)<.8)return;this.paceT=0;this.settings.fps&&this.state==="menu"&&this.ui.menuFps();if(this.state!=="play"){this.good=0;return}
-  const f=1/this.ema;let w=this.scale||1;if((this.rest0=(this.rest0||0)-1)>0)return;
-  if(f<50){this.good=0;this.capS=w;this.capT=this.time+90;w=Math.max(.6,w-(f<34?.2:.1));if(w<=.7&&f<46&&this.settings.quality==="auto"&&this.auto!=="min"&&(this.slowN=(this.slowN||0)+1)>=2){this.slowN=0;this.auto=UA[Math.max(0,UA.indexOf(this.auto)-1)];this.applyQuality();this.scale=.85;this.resize();this.rest0=3;this.remember?.();return}}
-  else{this.slowN=0;if(f>57&&(this.good=(this.good||0)+1)>=6){this.good=0;w=Math.min(1,w+.1);if(this.capS&&this.time<this.capT&&w>=this.capS-.01)w=this.scale||1}}
-  if(Math.abs(w-(this.scale||1))>.01){this.scale=w;this.rest0=2;this.resize()}};
+  this.ema=Y(this.ema||1/60,A,.07);const R0=this.fr0||=[];if(document.hidden)return;if(this.state!=="play"){this.warm0=4;R0.length=0;this.settings.fps&&this.state==="menu"&&(this.paceT=(this.paceT||0)+A)>1.5&&(this.paceT=0,this.ui.menuFps());return}
+  if((this.warm0=(this.warm0??4)-A)>0)return;R0.push(A);if(R0.length<75)return;const s=[...R0].sort((a,b)=>a-b),p=s[52]*1e3,avg=R0.reduce((a,b)=>a+b,0)/R0.length*1e3;R0.length=0;
+  let w=this.scale||1;const down=()=>{this.slowN=0;this.auto=UA[Math.max(0,UA.indexOf(this.auto)-1)];this.applyQuality();this.scale=1;this.resize();this.warm0=2},auto=this.settings.quality==="auto";
+  if(p>21){this.good=0;this.capS=w;this.capT=this.time+90;w=Math.max(.7,w-(p>30?.15:.1));this.slowN=(this.slowN||0)+1;if(auto&&this.auto!=="min"&&this.slowN>=3&&(p>30||w<=.7&&this.auto!=="low"))return down()}
+  else if(avg>21&&auto&&["medium","high","ultra"].includes(this.auto)){if((this.slowN=(this.slowN||0)+1)>=3)return down()}
+  else{this.slowN=0;if(p<17.6&&(this.good=(this.good||0)+1)>=4){this.good=0;w=Math.min(1,w+.1);if(this.capS&&this.time<this.capT&&w>=this.capS-.01)w=this.scale||1}}
+  if(Math.abs(w-(this.scale||1))>.01){this.scale=w;this.warm0=1;this.resize()}};
 class Desk{
   constructor(g){this.g=g;this.t=0;const h=U("#hud"),mk=(id,c="")=>{const e=document.createElement("div");e.id=id;e.innerHTML=c;h.append(e);return e};
     this.keys=mk("hk");this.task=mk("optk");const v=U("#vitals .hp"),n=document.createElement("p");n.id="hpn";v.before(n);this.hp=n;}
