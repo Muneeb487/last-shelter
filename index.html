@@ -17,9 +17,10 @@
 #load i{display:block;height:3px;background:#f2f7fb26;overflow:hidden}#bar{display:block;height:100%;background:#ffb02e;transform:scaleX(0);transform-origin:left;transition:transform .3s}
 #load.gone{opacity:0;visibility:hidden}
 #load{background:#071019 url(./hero/hero-1280.webp) 68% 50%/cover;place-content:end start;text-align:left;padding:clamp(22px,6vw,84px);gap:12px}#load:before{content:"";position:absolute;inset:0;background:linear-gradient(0deg,#050c14f2,#050c1433 55%,transparent)}#load>*{position:relative}#load b{font-size:clamp(54px,10vw,116px);color:#fff}#load i{width:min(420px,76vw)}#load #loadmsg{color:#cfe0e8}
+.rot body{margin:0;position:fixed;left:0;top:0;transform-origin:0 0;overflow:hidden}.rot #load{padding:6vh 7vh;background-position:60% 40%}.rot #load b{font-size:clamp(54px,11vh,116px)}.rot #load i{width:min(420px,60vh)}
 @media(min-width:1001px) and (min-height:561px){#load{background-image:url(./hero/hero-1920.webp)}}
 </style>
-  <script type="module" crossorigin src="./assets/index-691b6b37.js"></script>
+  <script type="module" crossorigin src="./assets/index-9455d7b7.js"></script>
   <link rel="modulepreload" crossorigin href="./assets/three-CWALgSJD.js">
   <link rel="stylesheet" crossorigin href="./assets/index-470d15c2.css">
   <link rel="stylesheet" id="sidecss" media="not all" href="./assets/side-25fe867e.css">
@@ -37,6 +38,8 @@
 if(location.hostname==="muneeb487.github.io"){window.dataLayer=[];window.gtag=function(){dataLayer.push(arguments)};let off=!1;try{off=localStorage.getItem("last-shelter:nostats")==="1"}catch{}if(!off&&!navigator.globalPrivacyControl){gtag("consent","default",{ad_storage:"denied",ad_user_data:"denied",ad_personalization:"denied",analytics_storage:"denied",region:["AT","BE","BG","HR","CY","CZ","DK","EE","FI","FR","DE","GR","HU","IS","IE","IT","LV","LI","LT","LU","MT","NL","NO","PL","PT","RO","SK","SI","ES","SE","CH","GB"]});gtag("consent","default",{ad_storage:"denied",ad_user_data:"denied",ad_personalization:"denied",analytics_storage:"granted"});gtag("js",new Date());gtag("config","G-L4144MLJB4",{allow_google_signals:!1,page_location:location.origin+location.pathname});const s=document.createElement("script");s.async=!0;s.src="https://www.googletagmanager.com/gtag/js?id=G-L4144MLJB4";document.head.append(s)}}</script>
 </head>
 <body>
+<script>/* An upright phone sees the game sideways from the very first moment; the game takes this over once it is loaded. */
+(function(){var D=document,R=D.documentElement;function f(){if(window.SKON)return;var on=(matchMedia("(pointer: coarse)").matches||"ontouchstart"in window&&navigator.maxTouchPoints>0)&&innerHeight>innerWidth*1.05;try{localStorage.getItem("last-shelter:side")==="0"&&(on=!1)}catch(e){}var s=D.body.style;R.classList.toggle("rot",on);if(on){s.width=innerHeight+"px";s.height=innerWidth+"px";s.transform="translateX("+innerWidth+"px) rotate(90deg)"}else s.width=s.height=s.transform="";D.querySelectorAll('link[rel="stylesheet"]').forEach(function(l){l.media=(l.id==="sidecss")===on?"all":"not all"})}f();addEventListener("resize",f)})()</script>
 <canvas id="view" aria-label="Game view"></canvas>
 <div id="ui"></div>
 <div id="load"><b>Skarnhold</b><i><span id="bar"></span></i><span id="loadmsg" role="status">Loading</span></div>

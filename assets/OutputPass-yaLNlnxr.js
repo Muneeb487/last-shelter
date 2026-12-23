@@ -1,4 +1,4 @@
-import{Z as o,ah as n,ai as r,aj as s,ak as l,al as p,am as g,a5 as f,an as _,aa as u,ao as h}from"./three-CWALgSJD.js";import{P as M,F as m}from"./Pass-BW-vm3ik.js";const i={name:"OutputShader",uniforms:{tDiffuse:{value:null},toneMappingExposure:{value:1}},vertexShader:`
+import{Z as o,ah as n,ai as r,aj as s,ak as l,al as p,am as g,a5 as f,an as _,aa as u,ao as h}from"./three-CWALgSJD.js";import{P as M,F as m}from"./Pass-BW-vm3ik.js";const i={name:"OutputShader",uniforms:{tDiffuse:{value:null},px:{value:[0,0]},toneMappingExposure:{value:1}},vertexShader:`
 		precision highp float;
 
 		uniform mat4 modelViewMatrix;
@@ -18,7 +18,7 @@ import{Z as o,ah as n,ai as r,aj as s,ak as l,al as p,am as g,a5 as f,an as _,aa
 
 		precision highp float;
 
-		uniform sampler2D tDiffuse;
+		uniform sampler2D tDiffuse; uniform vec2 px;
 
 		#include <tonemapping_pars_fragment>
 		#include <colorspace_pars_fragment>
@@ -27,7 +27,9 @@ import{Z as o,ah as n,ai as r,aj as s,ak as l,al as p,am as g,a5 as f,an as _,aa
 
 		void main() {
 
-			gl_FragColor = texture2D( tDiffuse, vUv );
+			vec4 c0 = texture2D( tDiffuse, vUv ); vec3 a1 = texture2D( tDiffuse, vUv + vec2( px.x, 0. ) ).rgb, a2 = texture2D( tDiffuse, vUv - vec2( px.x, 0. ) ).rgb, a3 = texture2D( tDiffuse, vUv + vec2( 0., px.y ) ).rgb, a4 = texture2D( tDiffuse, vUv - vec2( 0., px.y ) ).rgb;
+			vec3 mn = min( c0.rgb, min( min( a1, a2 ), min( a3, a4 ) ) ), mx = max( c0.rgb, max( max( a1, a2 ), max( a3, a4 ) ) );
+			gl_FragColor = vec4( clamp( c0.rgb + ( c0.rgb - ( a1 + a2 + a3 + a4 ) * .25 ) * .6, mn * .88, mx * 1.12 ), c0.a );
 
 			// tone mapping
 
@@ -69,4 +71,4 @@ import{Z as o,ah as n,ai as r,aj as s,ak as l,al as p,am as g,a5 as f,an as _,aa
 
 			#endif
 
-		}`};class T extends M{constructor(){super(),this.uniforms=o.clone(i.uniforms),this.material=new n({name:i.name,uniforms:this.uniforms,vertexShader:i.vertexShader,fragmentShader:i.fragmentShader}),this._fsQuad=new m(this.material),this._outputColorSpace=null,this._toneMapping=null}render(e,a,t){this.uniforms.tDiffuse.value=t.texture,this.uniforms.toneMappingExposure.value=e.toneMappingExposure,(this._outputColorSpace!==e.outputColorSpace||this._toneMapping!==e.toneMapping)&&(this._outputColorSpace=e.outputColorSpace,this._toneMapping=e.toneMapping,this.material.defines={},r.getTransfer(this._outputColorSpace)===s&&(this.material.defines.SRGB_TRANSFER=""),this._toneMapping===l?this.material.defines.LINEAR_TONE_MAPPING="":this._toneMapping===p?this.material.defines.REINHARD_TONE_MAPPING="":this._toneMapping===g?this.material.defines.CINEON_TONE_MAPPING="":this._toneMapping===f?this.material.defines.ACES_FILMIC_TONE_MAPPING="":this._toneMapping===_?this.material.defines.AGX_TONE_MAPPING="":this._toneMapping===u?this.material.defines.NEUTRAL_TONE_MAPPING="":this._toneMapping===h&&(this.material.defines.CUSTOM_TONE_MAPPING=""),this.material.needsUpdate=!0),this.renderToScreen===!0?(e.setRenderTarget(null),this._fsQuad.render(e)):(e.setRenderTarget(a),this.clear&&e.clear(e.autoClearColor,e.autoClearDepth,e.autoClearStencil),this._fsQuad.render(e))}dispose(){this.material.dispose(),this._fsQuad.dispose()}}export{T as OutputPass};
+		}`};class T extends M{constructor(){super(),this.uniforms=o.clone(i.uniforms),this.material=new n({name:i.name,uniforms:this.uniforms,vertexShader:i.vertexShader,fragmentShader:i.fragmentShader}),this._fsQuad=new m(this.material),this._outputColorSpace=null,this._toneMapping=null}render(e,a,t){this.uniforms.tDiffuse.value=t.texture,this.uniforms.px.value=[1/t.width,1/t.height],this.uniforms.toneMappingExposure.value=e.toneMappingExposure,(this._outputColorSpace!==e.outputColorSpace||this._toneMapping!==e.toneMapping)&&(this._outputColorSpace=e.outputColorSpace,this._toneMapping=e.toneMapping,this.material.defines={},r.getTransfer(this._outputColorSpace)===s&&(this.material.defines.SRGB_TRANSFER=""),this._toneMapping===l?this.material.defines.LINEAR_TONE_MAPPING="":this._toneMapping===p?this.material.defines.REINHARD_TONE_MAPPING="":this._toneMapping===g?this.material.defines.CINEON_TONE_MAPPING="":this._toneMapping===f?this.material.defines.ACES_FILMIC_TONE_MAPPING="":this._toneMapping===_?this.material.defines.AGX_TONE_MAPPING="":this._toneMapping===u?this.material.defines.NEUTRAL_TONE_MAPPING="":this._toneMapping===h&&(this.material.defines.CUSTOM_TONE_MAPPING=""),this.material.needsUpdate=!0),this.renderToScreen===!0?(e.setRenderTarget(null),this._fsQuad.render(e)):(e.setRenderTarget(a),this.clear&&e.clear(e.autoClearColor,e.autoClearDepth,e.autoClearStencil),this._fsQuad.render(e))}dispose(){this.material.dispose(),this._fsQuad.dispose()}}export{T as OutputPass};
