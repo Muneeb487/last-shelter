@@ -82,4 +82,14 @@
 .rec img,#hot img{filter:brightness(1.7) contrast(.95)}
 @media(max-height:460px){.chips.shop button{padding:5px 9px;min-height:0;font-size:14px}}
 .go.big{justify-content:center;text-align:center}
+/* 5.1 */
+#clk{display:none;position:absolute;left:50%;top:62%;transform:translate(-50%);padding:9px 16px;background:#0c1824d9;border:1px solid #ffb02e;border-radius:4px;font-size:16px;color:#fff;white-space:nowrap}#clk.on{display:block}
+#drv{display:none}.riding #drv{display:block}
+#drv .ar{position:absolute;padding:0;min-height:0;display:grid;place-items:center;border-radius:14px;background:#0c1824b8;border:2px solid #d0e6f566;color:#fff;touch-action:none;pointer-events:auto;-webkit-user-select:none;user-select:none}#drv .ar *{pointer-events:none}#drv .ar svg{width:60%;height:60%;fill:none;stroke:currentColor;stroke-width:3.2;stroke-linecap:round;stroke-linejoin:round}#drv .ar.on{background:#ff8a2e;border-color:#ffd9a0;color:#1d1405}
+.touchy.riding #stickz{display:none}
+.touchy #drv .ar.l,.touchy #drv .ar.r{width:84px;height:84px;bottom:calc(var(--sb) + 16px)}.touchy #drv .ar.l{left:calc(var(--sl) + 6px)}.touchy #drv .ar.r{left:calc(var(--sl) + 100px)}
+.touchy #drv .ar.u,.touchy #drv .ar.d{width:78px;right:calc(var(--sr,12px) + 4px)}.touchy #drv .ar.u{height:78px;bottom:calc(var(--sb) + 88px)}.touchy #drv .ar.d{height:66px;bottom:calc(var(--sb) + 14px)}
+.touchy.riding #tJ{right:104px;bottom:calc(var(--sb) + 14px)}.touchy.riding.tanker #tA{right:104px;bottom:calc(var(--sb) + 84px)}
+#ui:not(.touchy) #drv{position:absolute;right:28px;bottom:70px;width:128px;height:108px;pointer-events:none}#ui:not(.touchy) #drv .ar{width:40px;height:40px;border-radius:6px;pointer-events:none}#ui:not(.touchy) #drv .ar.u{left:44px;top:0}#ui:not(.touchy) #drv .ar.l{left:0;top:44px}#ui:not(.touchy) #drv .ar.d{left:44px;top:44px}#ui:not(.touchy) #drv .ar.r{left:88px;top:44px}#drv p{position:absolute;left:50%;top:90px;transform:translate(-50%);margin:0;white-space:nowrap;font-size:14px;text-shadow:0 1px 3px #000}
+.touchy.riding #tJ{display:none!important}
 #menu h1 .mk{display:inline-block;height:.86em;width:auto;margin:0 .14em -.1em 0;filter:drop-shadow(0 4px 18px #000a)}html.rot,html.rot body{overflow:hidden}html.rot body{position:fixed;left:0;top:0;transform-origin:0 0}#load svg{display:block;height:min(26vh,200px);margin:auto}
