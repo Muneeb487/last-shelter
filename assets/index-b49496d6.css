@@ -70,4 +70,16 @@
 .riding #tC,.riding #tZ,.riding #tR,.riding #tD,.riding #tG{display:none!important}
 @media(min-width:761px){.chooser>div:first-child{position:sticky;top:0;align-self:start}}.gp+.heroes .lock i{filter:none;opacity:.8}
 .riding:not(.tanker) #tA{display:none!important}
+/* 5.0 */
+#vitals .hp.arm{position:relative;overflow:visible}#vitals .hp u{position:absolute;left:0;bottom:-6px;height:4px;width:0;background:linear-gradient(90deg,#5aa9ff,#a8d4ff);border-radius:2px;transition:width .2s}
+.purse{display:flex;align-items:center;gap:8px;font-size:18px;margin-bottom:8px}.purse img{width:30px;height:30px}.purse b{font-size:24px;color:#ffd27a}
+.chips.shop{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 10px}.rec .pi{width:44px;height:44px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;flex:none}.rec .sw{width:44px;height:44px;border-radius:4px;flex:none;background:linear-gradient(115deg,var(--a) 0 48%,var(--b) 48% 60%,var(--c) 60%)}
+#track .nst i{background:#b86cff}#track .bty i{background:#ffd27a}
+.go.big{width:100%;font-size:20px;padding:12px;margin:0 0 14px}
+#film{position:absolute;inset:0;display:none;pointer-events:none;z-index:4}#film.on{display:block}#film *{pointer-events:none}#film i{position:absolute;inset:0;background:#000;opacity:0}#film h2,#film p{position:absolute;left:0;right:0;text-align:center;margin:0;opacity:0;transition:opacity 1.4s;color:#fff}#film h2{top:36%;font:700 clamp(44px,11vmin,110px)/1 var(--head);letter-spacing:.01em}#film p{top:calc(36% + clamp(56px,13vmin,130px));font-size:clamp(17px,3.2vmin,28px);color:#ffd9a0}#film.ttl h2,#film.ttl p{opacity:1}
+#cap.film{z-index:5}#cap.film button{pointer-events:auto}#menu.hid{display:none!important}
+#menu nav button svg.mi{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;vertical-align:-4px;margin-right:10px;color:#ff9a4c}
+.rec img,#hot img{filter:brightness(1.7) contrast(.95)}
+@media(max-height:460px){.chips.shop button{padding:5px 9px;min-height:0;font-size:14px}}
+.go.big{justify-content:center;text-align:center}
 #menu h1 .mk{display:inline-block;height:.86em;width:auto;margin:0 .14em -.1em 0;filter:drop-shadow(0 4px 18px #000a)}html.rot,html.rot body{overflow:hidden}html.rot body{position:fixed;left:0;top:0;transform-origin:0 0}#load svg{display:block;height:min(26vh,200px);margin:auto}
