@@ -1481,7 +1481,7 @@ function paceDesk(A){
   this.ema=Y(this.ema||1/60,A,.07);const R0=this.fr0||=[];if(document.hidden)return;if(this.state!=="play"){this.warm0=4;R0.length=0;this.settings.fps&&this.state==="menu"&&(this.paceT=(this.paceT||0)+A)>1.5&&(this.paceT=0,this.ui.menuFps());return}
   if((this.warm0=(this.warm0??4)-A)>0)return;R0.push(A);if(R0.length<75)return;const s=[...R0].sort((a,b)=>a-b),p=s[52]*1e3,avg=R0.reduce((a,b)=>a+b,0)/R0.length*1e3;R0.length=0;
   let w=this.scale||1;const down=()=>{this.slowN=0;this.auto=UA[Math.max(0,UA.indexOf(this.auto)-1)];this.applyQuality();this.scale=1;this.resize();this.warm0=2},auto=this.settings.quality==="auto";
-  if(p>21){this.good=0;this.capS=w;this.capT=this.time+90;w=Math.max(.7,w-(p>30?.15:.1));this.slowN=(this.slowN||0)+1;if(auto&&this.auto!=="min"&&this.slowN>=3&&(p>30||w<=.7&&this.auto!=="low"))return down()}
+  if(p>21){this.good=0;this.capS=w;this.capT=this.time+90;w=Math.max(.7,w-(p>30?.15:.1));this.slowN=(this.slowN||0)+1;if(auto&&this.auto!=="min"&&this.slowN>=3&&(this.auto==="low"?avg>28&&w<=.7:p>30||w<=.7))return down()}
   else if(avg>21&&auto&&["medium","high","ultra"].includes(this.auto)){if((this.slowN=(this.slowN||0)+1)>=3)return down()}
   else{this.slowN=0;if(p<17.6&&(this.good=(this.good||0)+1)>=4){this.good=0;w=Math.min(1,w+.1);if(this.capS&&this.time<this.capT&&w>=this.capS-.01)w=this.scale||1}}
   if(Math.abs(w-(this.scale||1))>.01){this.scale=w;this.warm0=1;this.resize()}};
