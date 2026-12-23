@@ -139,4 +139,6 @@
 #say p{margin:0;padding:3px 10px;background:#08121bb8;color:#f2f7fb;font:500 15px/1.35 var(--body,"Barlow"),sans-serif;border-radius:3px;text-wrap:balance}
 #say b{color:#ffcf7a;font-weight:600;margin-right:2px}
 .touchy #say{bottom:34%;width:min(420px,46vh)}.touchy #say p{font-size:13.5px}
+
+#mic.me{box-shadow:0 0 0 3px #6fe39a}
 #menu h1 .mk{display:inline-block;height:.86em;width:auto;margin:0 .14em -.1em 0;filter:drop-shadow(0 4px 18px #000a)}html.rot,html.rot body{overflow:hidden}html.rot body{position:fixed;left:0;top:0;transform-origin:0 0}#load svg{display:block;height:min(26vw,200px);margin:auto}
