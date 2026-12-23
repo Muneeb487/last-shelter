@@ -3,34 +3,44 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<title>Skarnhold: survive 99 days</title>
+<title>Skarnhold: free 3D survival game, play online with friends</title>
 <meta name="claude:search" content="Skarnhold is a playable third-person 3D survival game in the browser. The player gathers wood, stone and food, crafts tools, repairs a cabin, explores ruins in a dark conifer forest and holds out against night creatures and weekly weather events for 99 days. Stylised low-poly look, with story, endless, challenge and hardcore modes, on desktop or phone.">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
 <link rel="icon" type="image/png" href="./icons/icon-192.png">
 <meta name="author" content="Muhammad Muneeb">
 <meta name="copyright" content="2026 Muhammad Muneeb">
 <meta name="theme-color" content="#0f1c29">
-<meta name="description" content="An original 3D survival game. Survive 99 days, build a shelter and find out who is on the radio.">
+<meta name="description" content="Play Skarnhold free in your browser: a 3D survival shooter on phone and computer. Survive 99 days, or play online team matches with friends in private rooms with voice.">
 <style>
 #load{position:fixed;inset:0;z-index:90;display:grid;place-content:center;gap:18px;background:#0f1c29;color:#f2f7fb;font:500 17px/1.4 "Barlow",system-ui,sans-serif;text-align:center;transition:opacity .7s,visibility .7s;padding:24px}
 #load b{font:700 clamp(40px,9vw,84px)/.92 "Barlow Condensed","Arial Narrow",sans-serif;letter-spacing:.01em}
 #load i{display:block;height:3px;background:#f2f7fb26;overflow:hidden}#bar{display:block;height:100%;background:#ffb02e;transform:scaleX(0);transform-origin:left;transition:transform .3s}
 #load.gone{opacity:0;visibility:hidden}
+#load{background:#071019 url(./hero/hero-1280.webp) 68% 50%/cover;place-content:end start;text-align:left;padding:clamp(22px,6vw,84px);gap:12px}#load:before{content:"";position:absolute;inset:0;background:linear-gradient(0deg,#050c14f2,#050c1433 55%,transparent)}#load>*{position:relative}#load b{font-size:clamp(54px,10vw,116px);color:#fff}#load i{width:min(420px,76vw)}#load #loadmsg{color:#cfe0e8}
+@media(min-width:1001px) and (min-height:561px){#load{background-image:url(./hero/hero-1920.webp)}}
 </style>
-  <script type="module" crossorigin src="./assets/index-4317bb30.js"></script>
+  <script type="module" crossorigin src="./assets/index-6caffa1b.js"></script>
   <link rel="modulepreload" crossorigin href="./assets/three-CWALgSJD.js">
-  <link rel="stylesheet" crossorigin href="./assets/index-3dd75a63.css">
-  <link rel="stylesheet" id="sidecss" media="not all" href="./assets/side-bf8747d3.css">
+  <link rel="stylesheet" crossorigin href="./assets/index-470d15c2.css">
+  <link rel="stylesheet" id="sidecss" media="not all" href="./assets/side-25fe867e.css">
 <link rel="manifest" href="./manifest.webmanifest">
 <link rel="apple-touch-icon" href="./icons/icon-180.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black">
 <meta name="apple-mobile-web-app-title" content="Skarnhold">
+<link rel="canonical" href="https://muneeb487.github.io/last-shelter/">
+<meta name="google-site-verification" content="zT11MRybl_QtvCGQhpgVr8T52h-dD-XXD0qRM9y_f5o">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Skarnhold"><meta property="og:title" content="Skarnhold: keep the promise, survive 99 days"><meta property="og:description" content="Play Skarnhold free in your browser: a 3D survival shooter on phone and computer. Survive 99 days, or play online team matches with friends in private rooms with voice."><meta property="og:url" content="https://muneeb487.github.io/last-shelter/"><meta property="og:image" content="https://muneeb487.github.io/last-shelter/hero/og.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"VideoGame","name":"Skarnhold","url":"https://muneeb487.github.io/last-shelter/","image":"https://muneeb487.github.io/last-shelter/hero/og.jpg","description":"Play Skarnhold free in your browser: a 3D survival shooter on phone and computer. Survive 99 days, or play online team matches with friends in private rooms with voice.","author":{"@type":"Person","name":"Muhammad Muneeb"},"genre":["Survival","Shooter"],"gamePlatform":["Web browser","Android","iOS","Windows"],"playMode":["SinglePlayer","MultiPlayer"],"applicationCategory":"Game","operatingSystem":"Any","inLanguage":"en","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}</script>
+<script>/* Visit counts. Off for people in Europe unless their browser setting allows it, never used for adverts. */
+if(location.hostname==="muneeb487.github.io"){window.dataLayer=[];window.gtag=function(){dataLayer.push(arguments)};let off=!1;try{off=localStorage.getItem("last-shelter:nostats")==="1"}catch{}if(!off&&!navigator.globalPrivacyControl){gtag("consent","default",{ad_storage:"denied",ad_user_data:"denied",ad_personalization:"denied",analytics_storage:"denied",region:["AT","BE","BG","HR","CY","CZ","DK","EE","FI","FR","DE","GR","HU","IS","IE","IT","LV","LI","LT","LU","MT","NL","NO","PL","PT","RO","SK","SI","ES","SE","CH","GB"]});gtag("consent","default",{ad_storage:"denied",ad_user_data:"denied",ad_personalization:"denied",analytics_storage:"granted"});gtag("js",new Date());gtag("config","G-L4144MLJB4",{allow_google_signals:!1,page_location:location.origin+location.pathname});const s=document.createElement("script");s.async=!0;s.src="https://www.googletagmanager.com/gtag/js?id=G-L4144MLJB4";document.head.append(s)}}</script>
 </head>
 <body>
 <canvas id="view" aria-label="Game view"></canvas>
 <div id="ui"></div>
-<div id="load"><svg xmlns="http://www.w3.org/2000/svg" viewBox="36 38 440 456"><polygon points="392,44 428,216 346,172" fill="#2b3a49" stroke="#2b3a49" stroke-width="1.2" stroke-linejoin="round"/><polygon points="120,44 84,216 166,172" fill="#3a4d5f" stroke="#3a4d5f" stroke-width="1.2" stroke-linejoin="round"/><polygon points="392,44 346,172 298,148" fill="#c8481c" stroke="#c8481c" stroke-width="1.2" stroke-linejoin="round"/><polygon points="120,44 166,172 214,148" fill="#ff7a2e" stroke="#ff7a2e" stroke-width="1.2" stroke-linejoin="round"/><polygon points="256,112 298,148 346,172 312,254 256,212" fill="#b9c8d4" stroke="#b9c8d4" stroke-width="1.2" stroke-linejoin="round"/><polygon points="256,112 214,148 166,172 200,254 256,212" fill="#e9f1f6" stroke="#e9f1f6" stroke-width="1.2" stroke-linejoin="round"/><polygon points="346,172 428,216 408,242 312,254" fill="#66798a" stroke="#66798a" stroke-width="1.2" stroke-linejoin="round"/><polygon points="166,172 84,216 104,242 200,254" fill="#8ea2b3" stroke="#8ea2b3" stroke-width="1.2" stroke-linejoin="round"/><polygon points="428,216 470,322 404,336 356,290 408,242" fill="#3f5262" stroke="#3f5262" stroke-width="1.2" stroke-linejoin="round"/><polygon points="84,216 42,322 108,336 156,290 104,242" fill="#566c7e" stroke="#566c7e" stroke-width="1.2" stroke-linejoin="round"/><polygon points="404,336 470,322 424,408 364,380" fill="#2b3a49" stroke="#2b3a49" stroke-width="1.2" stroke-linejoin="round"/><polygon points="108,336 42,322 88,408 148,380" fill="#3a4d5f" stroke="#3a4d5f" stroke-width="1.2" stroke-linejoin="round"/><polygon points="312,254 408,242 356,290 316,296" fill="#141d26" stroke="#141d26" stroke-width="1.2" stroke-linejoin="round"/><polygon points="200,254 104,242 156,290 196,296" fill="#141d26" stroke="#141d26" stroke-width="1.2" stroke-linejoin="round"/><polygon points="316,296 356,290 404,336 364,380 304,384" fill="#7f94a5" stroke="#7f94a5" stroke-width="1.2" stroke-linejoin="round"/><polygon points="196,296 156,290 108,336 148,380 208,384" fill="#a5b8c6" stroke="#a5b8c6" stroke-width="1.2" stroke-linejoin="round"/><polygon points="256,212 312,254 316,296 304,384 256,364" fill="#d3dfe7" stroke="#d3dfe7" stroke-width="1.2" stroke-linejoin="round"/><polygon points="256,212 200,254 196,296 208,384 256,364" fill="#ffffff" stroke="#ffffff" stroke-width="1.2" stroke-linejoin="round"/><polygon points="256,364 304,384 364,380 326,446 256,488" fill="#8397a7" stroke="#8397a7" stroke-width="1.2" stroke-linejoin="round"/><polygon points="256,364 208,384 148,380 186,446 256,488" fill="#b4c4d0" stroke="#b4c4d0" stroke-width="1.2" stroke-linejoin="round"/><polygon points="256,372 294,384 278,414 256,424" fill="#0b1118" stroke="#0b1118" stroke-width="1.2" stroke-linejoin="round"/><polygon points="256,372 218,384 234,414 256,424" fill="#0b1118" stroke="#0b1118" stroke-width="1.2" stroke-linejoin="round"/><polygon points="256,436 300,424 326,446 256,488" fill="#4a5d6d" stroke="#4a5d6d" stroke-width="1.2" stroke-linejoin="round"/><polygon points="256,436 212,424 186,446 256,488" fill="#61788a" stroke="#61788a" stroke-width="1.2" stroke-linejoin="round"/><polygon points="323,269 388,252 354,284 329,288" fill="#ffb02e"/><polygon points="189,269 124,252 158,284 183,288" fill="#ffb02e"/><polygon points="344,265 358,261 351,279 342,281" fill="#fff3c4"/><polygon points="168,265 154,261 161,279 170,281" fill="#fff3c4"/></svg><b>Skarnhold</b><i><span id="bar"></span></i><span id="loadmsg" role="status">Loading</span></div>
+<div id="load"><b>Skarnhold</b><i><span id="bar"></span></i><span id="loadmsg" role="status">Loading</span></div>
+<noscript><h1>Skarnhold</h1><p>Play Skarnhold free in your browser: a 3D survival shooter on phone and computer. Survive 99 days, or play online team matches with friends in private rooms with voice. The game needs JavaScript.</p></noscript>
+<p id="seo" style="position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)"><a href="./guide.html">Skarnhold guide: how to play, controls and online rooms</a></p>
 </body>
 </html>
