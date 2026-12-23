@@ -8,8 +8,9 @@ inside another website or app.
 
 This licence does not cover the following parts, which belong to others and keep their own licences:
 
-- People and animals (folder "people"): Microsoft Rocketbox, MIT licence, see people/LICENSE.txt
+- People and animals (folder "people") and the people and movements in the opening film: Microsoft Rocketbox, MIT licence, see people/LICENSE.txt
 - three.js: MIT licence, copyright (c) three.js authors
+- Skies in the opening film: Poly Haven, CC0 1.0. Its wood, brick and grass pictures: three.js examples, MIT licence
 - supabase-js: MIT licence, copyright (c) Supabase
 - Voices of the characters and the narrator: spoken by the Kokoro voice model (hexgrad), Apache License 2.0
 - Footsteps, cloth, doors, wood, metal and blows: made from recordings by Kenney (kenney.nl), CC0 1.0
