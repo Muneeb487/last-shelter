@@ -56,4 +56,12 @@
 #ui.touchy #banner{top:58px}#ui.touchy #banner h2{font-size:23px}#ui.touchy #banner p{font-size:13px}
 #ui.touchy #radio{padding:6px 12px;width:min(330px,42vh);font-size:13px;line-height:1.3;background:#0c1824b8}#ui.touchy #radio b{font-size:13px;display:inline;margin-right:6px}
 @media(orientation:portrait){#ui.touchy #hud #feed{top:max(6px,env(safe-area-inset-right));width:min(330px,42vh)}#ui.touchy #foe.show~#feed{top:50px}#ui.touchy #week.show~#hud #feed{top:84px}}
+
+/* kit and online */
+#tO{right:292px;bottom:162px;width:44px;height:44px}#tO svg{width:24px;height:24px}#tO span{display:none}
+.riding #gun,.riding #hot{visibility:hidden}
+.netr{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:2px 0 6px}#ncode{width:84px;text-transform:uppercase;text-align:center;letter-spacing:.12em;font:700 19px/1 var(--head);padding:9px 6px;background:#08111acc;color:var(--ink);border:1px solid var(--line);border-radius:3px}
+.small{font-size:12.5px}
+#ride{position:absolute;left:50%;bottom:26px;transform:translate(-50%);font:700 18px/1 var(--head);text-shadow:0 1px 3px #000;display:none}.riding #ride{display:block}.touchy #ride{bottom:calc(var(--sb) + 14px)}
+.riding #prompt{top:auto;bottom:50px;opacity:.75;font-size:14px}.touchy.riding #prompt{display:none}
 #menu h1 .mk{display:inline-block;height:.86em;width:auto;margin:0 .14em -.1em 0;filter:drop-shadow(0 4px 18px #000a)}html.rot,html.rot body{overflow:hidden}html.rot body{position:fixed;left:0;top:0;transform-origin:0 0}#load svg{display:block;height:min(26vw,200px);margin:auto}
