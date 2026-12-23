@@ -199,4 +199,6 @@
 #ui.scoped:not(.touchy) #hk,#ui.scoped:not(.touchy) #optk,#ui.scoped:not(.touchy) #clk,#ui.aims:not(.touchy) #hk{visibility:hidden!important}
 @media(max-width:760px){#ui:not(.touchy) #hk{gap:1px;padding:6px 10px}#ui:not(.touchy) #hk span{min-height:20px}#hk i{font-size:13px}}
 #ui.scoped #prompt{visibility:hidden}
+
+.reds{display:flex;gap:8px;align-items:center}.reds i{flex:none;width:11px;height:11px;border-radius:50%;background:#ff3b2f;border:1px solid #0009}
 #menu h1 .mk{display:inline-block;height:.86em;width:auto;margin:0 .14em -.1em 0;filter:drop-shadow(0 4px 18px #000a)}html.rot,html.rot body{overflow:hidden}html.rot body{position:fixed;left:0;top:0;transform-origin:0 0}#load svg{display:block;height:min(26vw,200px);margin:auto}
