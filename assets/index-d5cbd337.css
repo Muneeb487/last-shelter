@@ -201,4 +201,18 @@
 #ui.scoped #prompt{visibility:hidden}
 
 .reds{display:flex;gap:8px;align-items:center}.reds i{flex:none;width:11px;height:11px;border-radius:50%;background:#ff3b2f;border:1px solid #0009}
+
+/* 5.10: controls page, map legend, second shoot button */
+.ctl{display:grid;gap:12px}.ctr{display:grid;grid-template-columns:190px 1fr;gap:6px 14px;align-items:center}.ctr h3{margin:0;font-size:17px}.ctr .seg button small{display:block;font:500 12.5px/1.15 Barlow,sans-serif;opacity:.8;text-transform:none;letter-spacing:0}
+@media(max-width:620px){.ctr{grid-template-columns:1fr}}
+.mleg{list-style:none;margin:2px 0 10px;padding:0;font-size:14px;color:var(--dim)}.mleg li{display:flex;gap:8px;align-items:center;margin:4px 0}.mleg svg{flex:none;width:18px;height:18px;fill:#8fe3c0;stroke:none}.mleg svg rect{fill:#0b1620;stroke:#8fe3c0;stroke-width:1.6}.mleg .y svg{fill:#ffd23f}.mleg .y svg rect{stroke:#ffd23f}
+#tF{left:calc(var(--sl) + 26px);right:auto;top:auto;bottom:calc(var(--sb) + 168px);width:72px;height:72px;background:#f2544bb8;border-color:#ffd6d0d9;color:#fff;pointer-events:auto;opacity:var(--ba,.92)}
+.riding #tF{display:none!important}
+.ctl .seg{display:grid;grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr)}.ctl .seg button{min-height:46px;padding:5px 8px}.ctl .seg button b{font-size:17px}
+@media(max-height:560px){.ctl{gap:7px}.ctl .seg button{min-height:42px;padding:3px 6px}.ctl .seg button b{font-size:15.5px}.ctr{grid-template-columns:110px 1fr}.ctr h3{font-size:15px}}
+.ctl{margin-top:12px}.touchy #hot.gr{gap:3px;overflow-x:auto;scrollbar-width:none;width:max-content;max-width:calc(100% - 372px);transform:translate(calc(-50% - 22px))}.touchy #hot.gr button{width:44px;height:44px;flex:none}
+.kbd button:focus,.kbd input:focus,.kbd select:focus,.kbd a:focus{outline:3px solid #ffb02e!important;outline-offset:2px}
+#fade[data-t]:after{content:attr(data-t);position:absolute;left:0;right:0;top:50%;text-align:center;font:600 22px/1 "Barlow Condensed",sans-serif;color:#cfe0ea}
+/* the pause menu fits a low window */
+@media(max-height:680px) and (min-width:700px){#box.slim .stack{display:grid;grid-template-columns:1fr 1fr;gap:7px}#box.slim .stack .go{grid-column:1/-1}}
 #menu h1 .mk{display:inline-block;height:.86em;width:auto;margin:0 .14em -.1em 0;filter:drop-shadow(0 4px 18px #000a)}html.rot,html.rot body{overflow:hidden}html.rot body{position:fixed;left:0;top:0;transform-origin:0 0}#load svg{display:block;height:min(26vh,200px);margin:auto}
