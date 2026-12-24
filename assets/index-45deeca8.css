@@ -299,4 +299,14 @@
 .les{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:8px;margin:0 0 18px}.les button{display:flex;gap:12px;align-items:center;text-align:left;min-height:58px}.les button b{font:700 24px/1 "Barlow Condensed";color:#ffb02e;width:20px}.les button small{display:block;opacity:.72;font-size:14px}.les button i{margin-left:auto;color:#7be08f}
 .howv{width:100%;border-radius:10px;background:#000;aspect-ratio:16/9;margin:0 0 6px}
 #chg{position:absolute;left:50%;bottom:26%;transform:translateX(-50%);width:230px;text-align:center;opacity:0;transition:opacity .12s;pointer-events:none}#chg.on{opacity:1}#chg i{display:block;height:9px;border-radius:6px;background:#0a141dcc;overflow:hidden;box-shadow:0 0 0 1px #ffffff2e}#chg b{display:block;height:100%;background:var(--c,#7fd0ff);transform-origin:left;transform:scaleX(0);box-shadow:0 0 12px var(--c,#7fd0ff)}#chg span{display:block;margin-top:5px;font:600 15px/1.2 Barlow;color:#fff;text-shadow:0 1px 4px #000}#chg.full span{color:var(--c)}
+
+/* the small map leads to the task */
+#mini{transition:border-color .3s}#mini.new{border-color:#ffbe3d;animation:mnew 1s ease-out infinite}@keyframes mnew{0%{box-shadow:0 0 0 0 #ffbe3dcc}100%{box-shadow:0 0 0 16px #ffbe3d00}}
+#hud:not(.x) #mdist{display:block;position:absolute;right:18px;top:154px;width:132px;text-align:center;font:700 17px/1 var(--head);color:#ffd27a;text-shadow:0 1px 3px #000c}.touchy #hud #mdist{right:calc(var(--sr) - 6px);top:161px;width:96px;font-size:15px}
+.touchy #mini{width:96px;height:96px;right:calc(var(--sr) - 6px)}#hud #mdist:empty{display:none}
+@media(max-width:760px){body:not(.touchy) #hud #mdist{top:126px;width:104px}}
+@media(orientation:landscape) and (max-height:372px){.touchy #mini{width:76px;height:76px}.touchy #hud #mdist{top:136px;width:76px;font-size:13px}}
+@media(orientation:landscape) and (max-height:345px){.touchy #hud #mdist{top:87px;right:104px}}
+@media(prefers-reduced-motion:reduce){#mini.new{animation:none}}
+@media(max-height:480px){#menu:has(.bkb) h1{font-size:26px;margin:0 0 4px}#menu:has(.bkb) h1 small{display:none}#menu:has(.bkb) .bkb~button.go{background:linear-gradient(#13222f,#0f1c28);color:var(--ink)}#menu:has(.bkb) nav .main{gap:6px}#menu:has(.bkb) nav .main button{min-height:40px;padding-top:4px;padding-bottom:4px}}
 #menu h1 .mk{display:inline-block;height:.86em;width:auto;margin:0 .14em -.1em 0;filter:drop-shadow(0 4px 18px #000a)}html.rot,html.rot body{overflow:hidden}html.rot body{position:fixed;left:0;top:0;transform-origin:0 0}#load svg{display:block;height:min(26vh,200px);margin:auto}
