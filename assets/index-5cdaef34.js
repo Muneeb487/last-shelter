@@ -2627,7 +2627,18 @@ function gSkin(geo,shin,foot,y0){if(gFeet.has(geo))return;gFeet.add(geo);const P
   geo.attributes.skinIndex.needsUpdate=geo.attributes.skinWeight.needsUpdate=!0}
 /** where the soles are: length to the ball and to the heel */
 function gSole(geo,bone,x0,y0){const P=geo.attributes.position,I=geo.attributes.skinIndex.array,Wt=geo.attributes.skinWeight.array;let a=1e9,b=-1e9,lo=1e9;for(let i=0;i<P.count;i++){let w0=0;for(let k=0;k<4;k++)if(I[i*4+k]===bone)w0+=Wt[i*4+k];if(!w0)continue;const y=P.getY(i);lo=Math.min(lo,y);if(y<y0*.8){a=Math.min(a,P.getZ(i));b=Math.max(b,P.getZ(i))}}return{a,b,lo}}
-function gBeast(m,D,B,mesh,bend){const[th,sh,ft]=D[0],y=v=>Math.abs(v.position.y),hip=B[0][2],l1=y(sh),l2=y(ft),ks=(l1+l2)/(GL1+GL2),ha=hip+th.position.y-l1-l2,Z=gSole(mesh.geometry,8+3,0,ha);
+/** Heavy arms that hang beside the legs: skin of the fist that was tied to a leg or the belly by mistake goes back to its own arm, so a raised arm pulls nothing along. */
+const gArmed=new WeakSet;
+function gArm(geo,B){if(gArmed.has(geo)||B.length<13)return;gArmed.add(geo);const W=i=>{let x0=0,y=0;for(;i>=0;i=B[i][0]){x0+=B[i][1];y+=B[i][2]}return[x0,y]},P=geo.attributes.position,I=geo.attributes.skinIndex.array,Q=geo.attributes.skinWeight.array,X=geo.index?.array,n=P.count;if(!X)return;const mx=Q instanceof Uint8Array?255:Q instanceof Uint16Array?65535:1;
+  const id=new Int32Array(n),K=new Map;for(let i=0;i<n;i++){const k=Math.round(P.getX(i)*500)+","+Math.round(P.getY(i)*500)+","+Math.round(P.getZ(i)*500);let q=K.get(k);q===undefined&&K.set(k,q=K.size);id[i]=q}
+  const N0=Array.from({length:K.size},()=>[]),at=new Int32Array(K.size);for(let i=0;i<n;i++)at[id[i]]=i;for(let i=0;i<X.length;i+=3){const a=id[X[i]],b=id[X[i+1]],c=id[X[i+2]];N0[a].push(b,c);N0[b].push(a,c);N0[c].push(a,b)}
+  let done=0;for(const[u,f]of[[3,4],[5,6]]){const[ex,ey]=W(f),sd=Math.sign(ex),S=new Uint8Array(K.size),T=[],main=i=>{let j=0;for(let k=1;k<4;k++)if(Q[i*4+k]>Q[i*4+j])j=k;return I[i*4+j]};
+    for(let v=0;v<at.length;v++){const i=at[v];if(P.getY(i)<ey-.05&&P.getX(i)*sd>Math.abs(ex)&&main(i)===f){S[v]=1;T.push(v)}}
+    while(T.length){const v=T.pop();for(const w of N0[v])if(!S[w]&&P.getY(at[w])<ey+.04){S[w]=1;T.push(w)}}
+    /* grown together with a leg: leave it alone */const foot=W(8);let bad=0;for(let v=0;v<at.length;v++)if(S[v]&&P.getX(at[v])*sd<.04)bad++;if(bad)continue;
+    for(let i=0;i<n;i++){if(!S[id[i]])continue;let a=0;for(let k=0;k<4;k++)if(I[i*4+k]===u||I[i*4+k]===f)a+=Q[i*4+k];if(a>=mx*.995)continue;done++;let k1=0;for(let k=0;k<4;k++){const ok=I[i*4+k]===u||I[i*4+k]===f;if(a<mx*.02){I[i*4+k]=f;Q[i*4+k]=k?0:mx}else Q[i*4+k]=ok?mx===1?Q[i*4+k]/a:Math.round(Q[i*4+k]/a*mx):0}}}
+  if(done){geo.attributes.skinIndex.needsUpdate=geo.attributes.skinWeight.needsUpdate=!0}return done}
+function gBeast(m,D,B,mesh,bend){B.length>12&&gArm(mesh.geometry,B);const[th,sh,ft]=D[0],y=v=>Math.abs(v.position.y),hip=B[0][2],l1=y(sh),l2=y(ft),ks=(l1+l2)/(GL1+GL2),ha=hip+th.position.y-l1-l2,Z=gSole(mesh.geometry,8+3,0,ha);
   const c={root:m.root,hips:m.body,legL:D[0],legR:D[1],w:{crouch:0,fight:0,aim:0,run:0,air:0},phase:0,time:0,lgT:0,gK:{l1,l2,ha:ha/ks,bl:N((Z.b-Z.a)*.62+Z.a,.03,.4)/ks,he:N(-Z.a,.02,.3)/ks,h0:hip/ks-bend,hd:-th.position.y/ks,wd:Math.abs(th.position.x)/ks,ks,cf:Math.pow(ks,-.25)}};
   const up=m.update;let was=0;m.gait=c;m.update=(A,o)=>{up(A,o);const rs=c.root.scale.x*ks;if(m.root.scale.x>2.2&&!c.big){c.big=1;c.gK.cf=Math.pow(rs,-.3)}c.phase+=A*HB*gCad(o.speed/rs)*c.gK.cf*(o.speed>.15?1:0);c.time+=A;c.w.crouch=R(c.w.crouch,o.crouch?1:0,9,A);c.w.fight=R(c.w.fight,o.wind||o.bite?1:0,8,A);c.gf=c.w.crouch*.2+c.w.fight*.04;c.gB=o;c.gB2=c.gB2||{};c.gB={speed:o.speed,crouch:0,fight:o.wind||o.bite,dead:o.dead||m.root.scale.y<.9||Math.abs(m.root.rotation.x)>.2};c.gI=0;c.gN=1;GSET.add(c)};return m}
 /* ---------- four legs */
