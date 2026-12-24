@@ -86,13 +86,26 @@
 /* 5.1 */
 #clk{display:none;position:absolute;left:50%;top:62%;transform:translate(-50%);padding:9px 16px;background:#0c1824d9;border:1px solid #ffb02e;border-radius:4px;font-size:16px;color:#fff;white-space:nowrap}#clk.on{display:block}
 #drv{display:none}.riding #drv{display:block}
-#drv .ar{position:absolute;padding:0;min-height:0;display:grid;place-items:center;border-radius:14px;background:#0c1824b8;border:2px solid #d0e6f566;color:#fff;touch-action:none;pointer-events:auto;-webkit-user-select:none;user-select:none}#drv .ar *{pointer-events:none}#drv .ar svg{width:60%;height:60%;fill:none;stroke:currentColor;stroke-width:3.2;stroke-linecap:round;stroke-linejoin:round}#drv .ar.on{background:#ff8a2e;border-color:#ffd9a0;color:#1d1405}
+#drv .dp{position:absolute;width:168px;height:168px;touch-action:none;-webkit-user-select:none;user-select:none}#drv .dp svg{display:block;width:100%;height:100%;pointer-events:none;overflow:visible}
+#drv .rim{fill:#0c1824a8;stroke:#d0e6f580;stroke-width:2.500}#drv .hub{fill:#0c1824;stroke:#d0e6f54d;stroke-width:1.500}#drv .seg{fill:transparent;stroke:#d0e6f52b;stroke-width:1.500}#drv .tip{fill:#f2f7fb}
+#drv .on .seg{fill:#ff8a2e}#drv .on .tip{fill:#1d1405}
 .touchy.riding #stickz{display:none}
-.touchy #drv .ar.l,.touchy #drv .ar.r{width:84px;height:84px;bottom:calc(var(--sb) + 16px)}.touchy #drv .ar.l{left:calc(var(--sl) + 6px)}.touchy #drv .ar.r{left:calc(var(--sl) + 100px)}
-.touchy #drv .ar.u,.touchy #drv .ar.d{width:78px;right:calc(var(--sr,12px) + 4px)}.touchy #drv .ar.u{height:78px;bottom:calc(var(--sb) + 88px)}.touchy #drv .ar.d{height:66px;bottom:calc(var(--sb) + 14px)}
-.touchy.riding #tJ{right:104px;bottom:calc(var(--sb) + 14px)}.touchy.riding.tanker #tA{right:104px;bottom:calc(var(--sb) + 84px)}
-#ui:not(.touchy) #drv{position:absolute;right:28px;bottom:70px;width:128px;height:108px;pointer-events:none}#ui:not(.touchy) #drv .ar{width:40px;height:40px;border-radius:6px;pointer-events:none}#ui:not(.touchy) #drv .ar.u{left:44px;top:0}#ui:not(.touchy) #drv .ar.l{left:0;top:44px}#ui:not(.touchy) #drv .ar.d{left:44px;top:44px}#ui:not(.touchy) #drv .ar.r{left:88px;top:44px}#drv p{position:absolute;left:50%;top:90px;transform:translate(-50%);margin:0;white-space:nowrap;font-size:14px;text-shadow:0 1px 3px #000}
-.touchy.riding #tJ{display:none!important}
+.touchy #drv .dp{pointer-events:auto;left:calc(var(--sl) + 10px);bottom:calc(var(--sb) + 10px);transform:scale(var(--s));transform-origin:0 100%}
+.touchy #drv .ped{position:absolute;right:var(--sr);bottom:var(--sb);width:0;height:0;transform:scale(var(--s));transform-origin:100% 100%}
+#drv .pd{position:absolute;box-sizing:border-box;min-height:0;padding:0;border-radius:50%;display:grid;place-items:center;align-content:center;gap:1px;touch-action:none;pointer-events:auto;-webkit-user-select:none;user-select:none;color:#fff;font:600 13px/1 Barlow}#drv .pd *{pointer-events:none}#drv .pd svg{width:36px;height:36px;fill:none;stroke:currentColor;stroke-width:2.200;stroke-linecap:round;stroke-linejoin:round}
+#drv .gas{right:12px;bottom:14px;width:96px;height:96px;background:#1c8f5acc;border:2px solid #b9f2d4b3}#drv .brk{right:118px;bottom:10px;width:80px;height:80px;background:#c0392bd1;border:2px solid #ffd0c8b3}#drv .pd.on{transform:scale(.93);background:#ff8a2e;border-color:#ffe2b8;color:#1d1405}
+.touchy.riding #tP,.touchy.riding #tN,.touchy.riding #tV,.touchy.riding #tO,.touchy.riding #tJ{display:none!important}.riding:not(.tanker) #dot{display:none}
+.touchy.riding #tE{right:30px;bottom:140px;width:68px;height:68px}.touchy.riding.tanker #tA{right:140px;bottom:122px}
+#ui:not(.touchy) #drv{position:absolute;left:50%;bottom:14px;width:0;height:0;pointer-events:none}#ui:not(.touchy) #drv .dp{width:96px;height:96px;left:-214px;bottom:0}#ui:not(.touchy) #drv p{position:absolute;left:118px;bottom:8px;margin:0;white-space:nowrap;font:600 15px/1 Barlow;padding:8px 11px;border-radius:4px;background:#08121cc4;border-bottom:3px solid #c0392b}#ui:not(.touchy) #drv p.on{background:#c0392b;border-color:#ffd0c8}
+/* nothing on top of anything else, on any screen */
+#ui.touchy #banner{top:31%}
+.touchy #tN{width:46px;height:46px}.touchy #tO,.touchy #tV,.touchy #tZ{width:48px;height:48px}
+@media(orientation:portrait) and (max-height:790px){#ui.touchy:not(.match) #hud #feed,#ui.touchy:not(.match) #foe.show~#feed{left:132px;right:266px;width:auto;transform:none;align-items:flex-start;top:6px}#ui.touchy #hud #feed div:nth-last-child(n+2){display:none}#ui.touchy #heal{left:178px!important;top:28px!important;width:40px;height:40px}}
+#ui:not(.touchy) #pow{bottom:18px}#ui:not(.touchy) #gun.on~#pow{bottom:112px}#ui.riding:not(.touchy) #gun.on~#pow{bottom:18px}
+#ui:not(.touchy) #hk{bottom:18px}#ui:not(.touchy) #gun.on~#hk{bottom:112px}#ui:not(.touchy) #pow.on~#hk{bottom:134px}#ui:not(.touchy) #gun.on~#pow.on~#hk{bottom:228px}#ui.riding:not(.touchy) #pow{display:none}#ui.riding:not(.touchy) #hk,#ui.riding:not(.touchy) #gun.on~#hk,#ui.riding:not(.touchy) #pow.on~#hk,#ui.riding:not(.touchy) #gun.on~#pow.on~#hk{bottom:18px}
+@media(min-height:1181px){#ui:not(.touchy):not(.match) #hud #feed{top:54px;right:166px;width:270px}}
+@media(max-height:1180px){#ui:not(.touchy) #hk span:nth-child(n+8):not(.f1){display:none}}
+@media(max-width:760px){#ui:not(.touchy) #gun.on~#pow.on~#hk span:nth-child(n+10):not(.f1){display:none}}
 /* 5.2 title screen, online panel, rooms, voice */
 #menu{background:#071019;padding:0;overflow:hidden}
 #menu .hero{position:absolute;inset:0;background:#071019 url(../hero/hero-1920.webp) 68% 50%/cover no-repeat;transform-origin:65% 55%}
@@ -184,7 +197,7 @@
 #spd{display:none}.riding #spd{display:block;position:absolute;left:50%;bottom:18px;transform:translateX(-50%);width:210px;box-sizing:border-box;padding:8px 14px 9px;background:#08121cc4;border-bottom:3px solid #ffb02e;color:#fff;pointer-events:none}
 #spd b{font:700 42px/1 var(--head)}#spd small{margin-left:6px;font:500 15px/1 Barlow;color:#c3d1da}#spd em{float:right;font:700 26px/42px var(--head);color:#ffcf7a}#spd>i{display:block;height:7px;background:#ffffff24;margin-top:5px}#spd u{display:block;height:100%;background:#6fe39a}#spd .low u{background:#ff5f56}#spd p{margin:5px 0 0;font:500 13px/1 Barlow;color:#c3d1da}
 .touchy.riding #spd{bottom:8px;width:150px;padding:5px 10px 6px}.touchy #spd b{font-size:28px}.touchy #spd em{font-size:20px;line-height:28px}
-#ui:not(.touchy) #drv{display:none}.riding:not(.touchy) #prompt{display:none}
+.riding:not(.touchy) #prompt{display:none}
 @media(max-width:640px){#ui:not(.touchy) #hk span:nth-child(n+7):not(.f1){display:none}}
 @media(max-height:1180px){#ui:not(.touchy) #vitals{width:270px}#ui:not(.touchy) #hk{width:200px}#ui:not(.touchy) #gun{width:216px}}
 .riding #ride{display:none!important}
@@ -219,6 +232,12 @@
 
 #pin{position:absolute;left:0;top:0;width:0;height:0;display:none;pointer-events:none;z-index:3}#pin.on{display:block}#pin svg{position:absolute;left:-20px;top:-23px;width:40px;height:40px;overflow:visible}#pin circle{fill:#0b1620d9;stroke:#ffb52e;stroke-width:2.500}#pin .d{fill:#ffb52e}#pin .ar{fill:#ffb52e;transform-origin:20px 23px}#pin b,#pin span{position:absolute;left:0;transform:translateX(-50%);white-space:nowrap;text-shadow:0 1px 4px #000,0 0 2px #000}#pin b{top:19px;font:700 19px/1 "Barlow Condensed",sans-serif;color:#fff}#pin span{top:39px;font:600 15px/1.1 "Barlow Condensed",sans-serif;color:#ffd58a}#pin.new svg{animation:pn .7s ease-in-out infinite alternate}@keyframes pn{to{scale:1.35}}
 .touchy #pin span{display:none}
+@media(max-width:380px){.touchy.riding #track>:last-child{display:none}.touchy #mini{width:76px;height:76px}}
+@media(max-height:1180px){#ui:not(.touchy) #banner{top:42%}#ui:not(.touchy) #banner h2{font-size:44px}#ui:not(.touchy):not(.match) #hud #feed{top:150px;width:200px}#ui:not(.touchy) #hud #feed div:nth-last-child(n+3){display:none}}
+@media(max-width:800px){#ui:not(.touchy) #gun.on~#pow.on~#hk span:nth-child(n+7):not(.f1){display:none}}
+#ui.touchy.riding #track li,#ui.touchy.riding #track h4{display:none}
+@media(max-height:1180px){#ui:not(.touchy) #banner{top:34%}#ui:not(.touchy) #hot{left:calc(50% + 18px)}#ui:not(.touchy) #hot button{width:42px;height:42px}}
+@media(orientation:portrait) and (max-height:790px){.touchy #tO{right:186px;bottom:218px}.touchy #tV{right:236px}.touchy #tZ{right:186px}}
 
 #ct{position:absolute;left:50%;top:46px;transform:translateX(-50%);display:none;grid-template-columns:auto auto;column-gap:12px;align-items:center;padding:4px 16px 6px;pointer-events:none;color:#ffe2ae;text-shadow:0 2px 8px #000b;background:radial-gradient(closest-side,#0009,#0000)}#ct.on{display:grid}
 #ct b{grid-row:1/4;font:700 62px/1 var(--head);min-width:70px;text-align:right;transition:color .3s}#ct.hit b{animation:cth .5s}@keyframes cth{0%{transform:scale(1.28);color:#fff}100%{transform:none}}#ct.late b{color:#ff9a6a}#ct.hush b{color:#9fc6ff}
