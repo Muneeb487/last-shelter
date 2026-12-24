@@ -100,7 +100,7 @@
 /* nothing on top of anything else, on any screen */
 #ui.touchy #banner{top:31%}
 .touchy #tN{width:46px;height:46px}.touchy #tO,.touchy #tV,.touchy #tZ{width:48px;height:48px}
-@media(orientation:portrait) and (max-height:790px){#ui.touchy:not(.match) #hud #feed,#ui.touchy:not(.match) #foe.show~#feed{left:132px;right:266px;width:auto;transform:none;align-items:flex-start;top:6px}#ui.touchy #hud #feed div:nth-last-child(n+2){display:none}#ui.touchy #heal{left:178px!important;top:28px!important;width:40px;height:40px}}
+@media(orientation:portrait) and (max-height:790px){#ui.touchy:not(.match) #hud #feed,#ui.touchy:not(.match) #foe.show~#feed{left:132px;right:266px;width:auto;transform:none;align-items:flex-start;top:6px}#ui.touchy #hud #feed div:nth-last-child(n+2){display:none}}
 #ui:not(.touchy) #pow{bottom:18px}#ui:not(.touchy) #gun.on~#pow{bottom:112px}#ui.riding:not(.touchy) #gun.on~#pow{bottom:18px}
 #ui:not(.touchy) #hk{bottom:18px}#ui:not(.touchy) #gun.on~#hk{bottom:112px}#ui:not(.touchy) #pow.on~#hk{bottom:134px}#ui:not(.touchy) #gun.on~#pow.on~#hk{bottom:228px}#ui.riding:not(.touchy) #pow{display:none}#ui.riding:not(.touchy) #hk,#ui.riding:not(.touchy) #gun.on~#hk,#ui.riding:not(.touchy) #pow.on~#hk,#ui.riding:not(.touchy) #gun.on~#pow.on~#hk{bottom:18px}
 @media(min-height:1181px){#ui:not(.touchy):not(.match) #hud #feed{top:54px;right:166px;width:270px}}
@@ -176,8 +176,8 @@
 /* 5.9 small phones, and phones whose browser bar eats the height */
 @media(orientation:portrait) and (max-width:345px){#menu .mcol{justify-content:flex-start;padding-block:8px;gap:7px;padding-left:max(16px,env(safe-area-inset-top))}#menu h1{font-size:32px}#menu h1 small{font-size:14px;margin-top:.2em}#menu nav .main button{min-height:44px;font-size:18px}#menu nav .more{margin-top:6px;gap:0 16px}#menu nav .more button{min-height:40px;font-size:15px}}
 @media(orientation:portrait) and (max-height:700px) and (max-width:560px){#menu .mcol{width:min(420px,72%)}#menu nav .more{gap:0 12px}#menu nav .more button{font-size:15px}#menu nav .more .mi{margin-right:6px}}
-@media(orientation:portrait) and (max-height:680px) and (max-width:560px){.touchy #vitals,.touchy #status{width:150px;max-width:150px}.touchy #heal{left:12px!important;top:72px!important;right:auto;bottom:auto}.touchy #opn{left:54%}}
-@media(orientation:portrait) and (max-width:345px){.touchy #heal{left:12px!important;top:72px!important;right:auto;bottom:auto}.touchy #mini{right:104px!important;left:auto!important;top:8px!important}.touchy #mdist{right:104px!important;left:auto!important;top:78px!important}#menu #who{top:8px;right:10px;padding:6px 10px;font-size:13px}}
+@media(orientation:portrait) and (max-height:680px) and (max-width:560px){.touchy #status{width:150px;max-width:150px}.touchy #opn{left:54%}}
+@media(orientation:portrait) and (max-width:345px){.touchy #mini{right:104px!important;left:auto!important;top:8px!important}.touchy #mdist{right:104px!important;left:auto!important;top:78px!important}#menu #who{top:8px;right:10px;padding:6px 10px;font-size:13px}}
 
 /* 5.9 a computer's screen */
 #hk,#optk,#hpn{display:none}
@@ -310,6 +310,26 @@
 .arpod #vitals,.arpod #hk,.arpod #mini,.arpod #clk,.arpod #ar2 .top,.arpod #ar2 .sub,.arpod #ar2 .fd{display:none!important}
 .arena.touchy #tN span,.arena.touchy #tZ span{display:block!important}.arena.touchy .tb.arw{background:conic-gradient(color-mix(in srgb,var(--c) 46%,#0b1722) var(--q,100%),#0b1722d9 0)!important}
 @media(min-aspect-ratio:17/9){#film video{object-fit:cover}}
+
+/* 7.7 the arena that everybody understands: two scores and the time, marks over the heads, one line of help */
+#ar2.battle .top{gap:0;top:10px;align-items:stretch;text-shadow:none}#ar2 .bs{display:flex;align-items:center;gap:12px;padding:0 16px;height:52px;min-width:150px;box-sizing:border-box}#ar2 .bs small{font:600 15px/1 Barlow;opacity:.92;white-space:nowrap}#ar2 .bs b{font:700 34px/1 var(--head);min-width:40px;text-align:center;margin-left:auto}#ar2 .bs.u{background:#1f62bdea;border-radius:6px 0 0 6px}#ar2 .bs.e{background:#b93024ea;border-radius:0 6px 6px 0}#ar2 .bs.e b{margin:0 auto 0 0}#ar2 .bm{display:grid;place-content:center;justify-items:center;gap:4px;min-width:104px;background:#0a1520ea}#ar2 .bm em{font:700 24px/1 var(--head);font-style:normal;font-variant-numeric:tabular-nums}#ar2 .bm small{font:600 12.5px/1 Barlow;color:#c9d6de;white-space:nowrap}#ar2 .bm.hot em{color:#ff8a6a}#ar2.battle .sub{display:none}
+.touchy #ar2.battle .top{top:7px}.touchy #ar2 .bs{height:38px;min-width:0;padding:0 10px;gap:8px}.touchy #ar2 .bs small{font-size:12px}.touchy #ar2 .bs b{font-size:24px;min-width:28px}.touchy #ar2 .bm{min-width:74px;gap:2px}.touchy #ar2 .bm em{font-size:18px}.touchy #ar2 .bm small{font-size:10.5px}
+#ar2 .mk{position:absolute;inset:0;overflow:hidden}#ar2 .mk div{position:absolute;left:0;top:0;display:grid;justify-items:center;gap:3px;will-change:transform;transform-origin:50% 100%}#ar2 .mk div[hidden]{display:none}#ar2 .mk b{font:600 14px/1 Barlow;color:#a9d5ff;text-shadow:0 0 3px #001a33,0 1px 3px #001a33}#ar2 .mk i{width:0;height:0;border:7px solid transparent;border-top:9px solid #5fb4ff;border-bottom:0;filter:drop-shadow(0 1px 1px #0009)}#ar2 .mk .far b{display:none}
+#ar2 .mk .x i{border-width:9px;border-top:12px solid #ff3b2b;border-bottom:0}#ar2 .mk u{display:block;width:50px;height:6px;background:#1a0906cc;outline:1px solid #0008;overflow:hidden;text-decoration:none}#ar2 .mk s{display:block;height:100%;background:#ff4a38;text-decoration:none}#ar2 .mk .lk u{outline:2px solid #fff}#ar2 .mk .lk i{border-top-color:#fff}
+#ar2 .co{position:absolute;left:50%;top:76px;transform:translate(-50%,-6px);display:flex;align-items:center;gap:12px;padding:9px 18px 9px 12px;background:#08121ce6;border-left:4px solid #ffb02e;opacity:0;transition:opacity .2s,transform .2s;max-width:min(520px,60vh);width:max-content}#ar2 .co.on{opacity:1;transform:translate(-50%,0)}#ar2 .co b{font:700 22px/1 var(--head);color:#ffcf7a;white-space:nowrap}#ar2 .co b small{font-size:14px;opacity:.75}#ar2 .co span{font:600 17px/1.3 Barlow}.touchy #ar2 .co{top:52px;padding:6px 12px 6px 9px;gap:9px;max-width:44vh}.touchy #ar2 .co b{font-size:17px}.touchy #ar2 .co span{font-size:13.5px}
+#ar2.battle:has(.co.on) .md:not(.cnt):not(.ko){visibility:hidden}#ar2 .md.ko{top:34%}
+/* large words stay above the shooter, never on him */.touchy #ar2 .md{top:29%}.touchy #ar2 .md.cnt b{font-size:58px}.touchy #ar2 .md b{font-size:27px}.touchy #ar2 .md.ko b,.touchy #ar2 .md.sm b{font-size:21px}.touchy #ar2 .md.ko{top:28%}.touchy #ar2 .md.end b{font-size:46px}
+/* phone: every button has a place of its own. Dodge goes, reload takes its place. */
+.arena.touchy #tD{display:none!important}.arena.touchy #tR{right:88px;bottom:8px;width:48px;height:48px;display:grid!important}.arena.touchy #tR span{display:block;font-size:10.5px}.arena.touchy.ardead #tR{display:none!important}
+.touchy #ar2 .ult{right:148px;bottom:12px;width:60px;height:60px;place-content:center;justify-items:center;gap:1px}.touchy #ar2 .ult svg{width:23px;height:23px;opacity:.9}.touchy #ar2 .ult b{position:static;font-size:11px;line-height:1}.touchy #ar2 .ult b:empty{display:none}#ar2 .ult small{display:none}.touchy #ar2 .ult small{display:block;font:600 10.5px/1 Barlow}.touchy #ar2 .ult b:not(:empty)~small{display:none}
+.isle.touchy #gun{left:calc(50% + 78px);bottom:calc(var(--sb) + 14px)}.arena.touchy #gun>span,.arena #clock{display:none!important}.ardead #vitals{visibility:hidden}@media(max-height:700px){.isle.touchy #gun{left:calc(50% + 34px)}}
+#ui.touchy.arena #vitals{grid-template-columns:min(210px,25vh);grid-template-areas:"hp";top:16px}#ui.touchy.arena #vitals .hp{margin:0;height:15px}
+@media(max-width:480px){.arhero #stage3d{height:128px!important}.arnm h2{margin:2px 0 0}.arnm p{display:none}}
+.ar5{grid-template-columns:repeat(4,1fr)!important}.ar5 .armd:first-child{grid-column:1/-1;min-height:92px}.ar5 .armd:first-child b{font-size:27px}.ar5 .armd:first-child svg{width:44px;height:44px}.ar5 .armd:not(:first-child){display:grid;justify-items:center;text-align:center;gap:6px;min-height:0;padding:10px 6px}.ar5 .armd:not(:first-child) b{font-size:16px}.ar5 .armd:not(:first-child) small{display:none}
+.arsw{display:flex;align-items:center;gap:8px;min-height:44px}.arsw input{width:22px;height:22px;accent-color:#ffb02e}
+@media(max-height:760px){.ar5{grid-template-columns:1fr 1fr!important}}@media(max-width:480px){.ar5{grid-template-columns:repeat(4,1fr)!important}.ar5 .armd:first-child{min-height:0;padding:7px 12px}.ar5 .armd:first-child b{font-size:20px}.ar5 .armd:first-child svg{width:30px;height:30px}.ar5 .armd:first-child small,.ar5 .armd.on:first-child small{display:block;margin:2px 0 0;font-size:12.5px}.ar5 .armd:first-child em{display:none}.ar5 .armd:not(:first-child){padding:6px 4px;gap:3px}.ar5 .armd:not(:first-child) b{font-size:13.5px}.ar5 .armd:not(:first-child) em{font-size:11px;margin:0}.ar5:has(.armd.on:first-child)~.ards{display:none}}
+.isle #vig{opacity:.4}
+@media(max-height:700px){.arena.touchy #mini{width:78px!important;height:78px!important}}@media(max-height:600px){.arena.touchy #mini{width:62px!important;height:62px!important}#ui.touchy.arena #vitals{grid-template-columns:112px}.isle.touchy #gun{left:calc(50% + 10px)}}
 #emo{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%) scale(.96);opacity:0;pointer-events:none;transition:.14s;background:#0b1620ee;border:1px solid #ffffff22;border-radius:12px;padding:12px;width:min(470px,86vh);z-index:40}
 #emo.on{opacity:1;transform:translate(-50%,-50%);pointer-events:auto}
 #emo h4{display:flex;gap:8px;align-items:center;margin:0 0 10px;font:700 22px/1 "Barlow Condensed";color:#fff}#emo h4 button{margin-left:auto;padding:8px 12px;min-height:36px}#emo h4 button+button{margin-left:0;width:40px;font-size:20px}
@@ -345,11 +365,21 @@
 .touchy #how{top:47px;width:min(330px,42vh);padding:7px 12px 8px;pointer-events:auto}@media(max-height:790px){.touchy #how{width:min(300px,39vh)}}.touchy #how b{font-size:16px}.touchy #how span{font-size:14px;line-height:1.3}
 #ui:has(#how.on) #banner,#ui:has(#how.on) #opn,#ui.scoped #how{visibility:hidden}
 .touchy #opn{pointer-events:auto;padding:0 6px 6px}.touchy #opn:not(:empty)::after{content:"?";display:inline-block;width:18px;height:18px;margin-left:6px;border-radius:50%;background:#ffb02e;color:#1a1206;font:700 13px/18px Barlow;text-align:center;text-shadow:none;vertical-align:1px}
-#ui.touchy.ops #heal{left:12px!important;top:86px!important;right:auto;bottom:auto}#ui.touchy.ops #hud #feed,#ui.touchy.ops #foe.show~#feed{left:76px;top:88px;width:min(180px,22vh)}
+#ui.touchy.ops #hud #feed,#ui.touchy.ops #foe.show~#feed{left:12px;top:100px;width:min(190px,24vh)}
 #ui.touchy.ops #foe{top:128px}#ui.touchy.ops:has(#how.on) #foe{top:140px}#ui.ops:not(.touchy):has(#how.on) #foe{top:200px}
 #ui:not(.touchy):has(#opb.on) #prompt{top:46%}#ui.touchy:has(#opb.on) #prompt{visibility:hidden}.touchy:has(#mg.on) :is(#tO,#tV,#tZ){visibility:hidden}#ui:has(#mg.on) #prompt,#ui:has(#mg.on) #opb{visibility:hidden}
 #mg .ms{margin:2px 0 7px;font:600 14px/1.2 Barlow;color:#ffcf7a}#mg .ms.ok{color:#6fe39a}#mg .fr[data-d]{height:46px;touch-action:none}#mg .fr u{pointer-events:none}#mg .fr i{pointer-events:none}.touchy #mg .fr i{width:5px;margin-left:-2.5px}.touchy #mg .fr i::after{content:"";position:absolute;left:50%;top:50%;width:26px;height:26px;margin:-13px;border-radius:50%;background:#ff8a2e55;border:2px solid #ff8a2e}
 .trh{display:block;margin-top:3px;color:#c9d6de;font:500 14px/1.3 Barlow}
 @media(max-height:700px){#ui.touchy.ops:has(#how.on) #foe{top:152px}}
-@media(orientation:portrait) and (max-width:345px){.touchy #mini{right:162px!important}.touchy #mdist{right:162px!important}.touchy #hud #mdist{right:162px}}
+@media(orientation:portrait) and (max-width:345px){.touchy #mini{right:8px!important;top:50px!important;width:62px;height:62px}.touchy #mdist,.touchy #hud #mdist{right:8px!important;top:98px!important;width:62px}}
+
+/* 7.7 the corner of the health: food, water, warmth, sleep and the green cross in one row, the bar under all of them. In a mission the cross stands at the end of the bar. */
+#ui.touchy{--rg:44px;--rq:8px}#ui.touchy #vitals{display:grid;width:max-content;max-width:none;grid-template-columns:auto auto;grid-template-areas:"st st" "nd hl" "hp hp";justify-content:start;column-gap:var(--rq);row-gap:0;align-items:center}
+#ui.touchy #status{grid-area:st}#ui.touchy #needs{grid-area:nd;gap:var(--rq)}#ui.touchy #needs div{flex:none;width:var(--rg);height:var(--rg)}#ui.touchy #vitals .hp{grid-area:hp;width:100%;margin-top:7px}#ui.touchy #hpn{display:none}
+#ui.touchy #heal{grid-area:hl;position:relative;left:auto;top:auto;right:auto;bottom:auto;width:var(--rg);height:var(--rg);min-width:0;margin:0;transform:none;box-sizing:border-box;touch-action:manipulation}#ui.touchy #heal::before{content:"";position:absolute;inset:-5px -8px}#ui.touchy #heal svg{width:52%;height:52%}
+#ui.touchy.ops #vitals{grid-template-columns:min(200px,24vh) auto;grid-template-areas:"st st" "hp hl";column-gap:10px;top:12px}#ui.touchy.ops #vitals .hp{margin:0;height:13px}#ui.touchy.ops #heal{width:42px;height:42px}
+@media(max-height:790px){#ui.touchy{--rg:40px;--rq:6px}}@media(max-height:690px){#ui.touchy{--rg:38px;--rq:5px}#ui.touchy.ops #vitals{grid-template-columns:min(118px,17vh) auto;column-gap:8px}#ui.touchy.ops #heal{width:38px;height:38px}}
+@media(orientation:portrait) and (min-height:791px){#ui.touchy:not(.ops):not(.arena) #hud #feed{width:min(320px,calc(100vh - 580px))}}
+.touchy #opb{left:calc(50% - 44px);bottom:35%}
+@media(orientation:portrait) and (max-height:700px) and (min-width:346px){#ui.touchy #mini{width:80px;height:80px}}
 #menu h1 .mk{display:inline-block;height:.86em;width:auto;margin:0 .14em -.1em 0;filter:drop-shadow(0 4px 18px #000a)}html.rot,html.rot body{overflow:hidden}html.rot body{position:fixed;left:0;top:0;transform-origin:0 0}#load svg{display:block;height:min(26vw,200px);margin:auto}
