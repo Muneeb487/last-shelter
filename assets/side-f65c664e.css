@@ -236,4 +236,22 @@
 
 @media(max-width:560px){#ui.touchy:has(#ct.on) #banner{top:96px}#ui.touchy #ct{top:44px}}
 @media(orientation:portrait) and (max-width:430px){#menu .mcol{gap:6px;padding-block:8px}#menu h1{font-size:36px}#menu h1 small{font-size:14px;margin-top:.2em}#menu nav .main{gap:6px}#menu nav .main button{min-height:42px;padding:4px 11px;font-size:18px}#menu nav .main button:nth-child(5){grid-column:1/-1}#menu nav .more button{min-height:34px}}
+#emo{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%) scale(.96);opacity:0;pointer-events:none;transition:.14s;background:#0b1620ee;border:1px solid #ffffff22;border-radius:12px;padding:12px;width:min(470px,86vh);z-index:40}
+#emo.on{opacity:1;transform:translate(-50%,-50%);pointer-events:auto}
+#emo h4{display:flex;gap:8px;align-items:center;margin:0 0 10px;font:700 22px/1 "Barlow Condensed";color:#fff}#emo h4 button{margin-left:auto;padding:8px 12px;min-height:36px}#emo h4 button+button{margin-left:0;width:40px;font-size:20px}
+#emo>div{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:8px}
+#emo button{display:flex;align-items:center;justify-content:center;gap:8px;background:#ffffff12;color:#f2f6f8;border:1px solid #ffffff1f;border-radius:8px;font:600 16px/1.1 Barlow;cursor:pointer;min-height:46px;padding:6px 8px}
+#emo>div button{justify-content:flex-start}#emo button:hover{background:#ffb02e;color:#1a1206}#emo kbd{font:700 15px/1 "Barlow Condensed";background:#ffb02e;color:#1a1206;border-radius:4px;padding:4px 7px}#emo p{margin:10px 0 0;color:#b9c7d0;font:400 14px/1.3 Barlow}
+#age{position:fixed;inset:0;z-index:100000;display:grid;place-items:center;background:#070d13;padding:20px}
+#age>div{max-width:440px;text-align:center;color:#eef4f7;font:400 18px/1.45 Barlow}#age b{display:inline-block;font:700 40px/1 "Barlow Condensed";border:3px solid #ffb02e;color:#ffb02e;border-radius:10px;padding:10px 14px}#age h2{font:700 32px/1.1 "Barlow Condensed";margin:18px 0 8px}#age p{margin:0 0 20px;color:#c3d0d8}
+#age button{display:block;width:100%;min-height:52px;margin:10px 0 0;border:0;border-radius:10px;background:#ffb02e;color:#1a1206;font:700 19px/1 Barlow;cursor:pointer}#age button.q{background:#ffffff14;color:#dfe8ed}
+#mvb{display:none}
+#sch{position:fixed;left:50%;top:64px;transform:translate(-50%,-12px);opacity:0;pointer-events:none;transition:.16s;z-index:60;width:min(430px,90vh);background:#0b1620f0;border:1px solid #ffb02e66;border-radius:12px;padding:12px 14px;color:#f2f6f8;font:400 17px/1.35 Barlow}
+#sch.on{opacity:1;transform:translate(-50%,0);pointer-events:auto}#sch.low{top:auto;bottom:10px}
+#sch h4{margin:0 0 4px;font:700 18px/1.1 "Barlow Condensed";color:#ffb02e;display:flex;justify-content:space-between}#sch h4 i{font:500 15px/1.2 "Barlow Condensed";color:#b9c7d0}
+#sch p{margin:0 0 8px;font-weight:600}#sch p b{color:#ffcf7a}#sch div{display:flex;gap:8px;align-items:center;flex-wrap:wrap}#sch small{flex:1;min-width:140px;color:#b9c7d0;font:400 14px/1.3 Barlow}#sch em{font:600 14px/1.3 Barlow;color:#ffcf7a}
+#sch kbd{font:700 16px/1 "Barlow Condensed";background:#ffb02e;color:#1a1206;border-radius:5px;padding:6px 9px}#sch button{background:#ffffff14;color:#e6eef2;border:0;border-radius:8px;min-height:36px;padding:6px 12px;font:600 14px/1 Barlow;cursor:pointer;display:flex;gap:8px;align-items:center}#sch button.go{background:#ffb02e;color:#1a1206;min-height:46px;font-size:17px}#sch.ask div button{min-height:46px;flex:1;justify-content:center;font-size:17px}#sch.ask kbd{background:#0003;color:inherit;padding:4px 7px}#sch.ask p{font-weight:400}
+.touchy #sch{top:8px;left:52%;width:min(300px,40vh);font-size:15px;padding:8px 11px}.touchy #sch.low{top:auto}
+.les{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:8px;margin:0 0 18px}.les button{display:flex;gap:12px;align-items:center;text-align:left;min-height:58px}.les button b{font:700 24px/1 "Barlow Condensed";color:#ffb02e;width:20px}.les button small{display:block;opacity:.72;font-size:14px}.les button i{margin-left:auto;color:#7be08f}
+.howv{width:100%;border-radius:10px;background:#000;aspect-ratio:16/9;margin:0 0 6px}
 #menu h1 .mk{display:inline-block;height:.86em;width:auto;margin:0 .14em -.1em 0;filter:drop-shadow(0 4px 18px #000a)}html.rot,html.rot body{overflow:hidden}html.rot body{position:fixed;left:0;top:0;transform-origin:0 0}#load svg{display:block;height:min(26vw,200px);margin:auto}
