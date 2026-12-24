@@ -1,7 +1,7 @@
 {
   "id": "last-shelter",
-  "name": "Skarnhold",
-  "short_name": "Skarnhold",
+  "name": "The Last Shelter: 99 Days",
+  "short_name": "Last Shelter",
   "description": "Survive 99 days, build a shelter and find out who is on the radio.",
   "start_url": "./",
   "scope": "./",
@@ -10,7 +10,7 @@
     "fullscreen",
     "standalone"
   ],
-  "orientation": "landscape",
+  "orientation": "any",
   "background_color": "#0f1c29",
   "theme_color": "#0f1c29",
   "categories": [
