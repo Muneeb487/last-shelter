@@ -309,4 +309,17 @@
 @media(orientation:landscape) and (max-height:345px){.touchy #hud #mdist{top:87px;right:104px}}
 @media(prefers-reduced-motion:reduce){#mini.new{animation:none}}
 @media(max-height:480px){#menu:has(.bkb) h1{font-size:26px;margin:0 0 4px}#menu:has(.bkb) h1 small{display:none}#menu:has(.bkb) .bkb~button.go{background:linear-gradient(#13222f,#0f1c28);color:var(--ink)}#menu:has(.bkb) nav .main{gap:6px}#menu:has(.bkb) nav .main button{min-height:40px;padding-top:4px;padding-bottom:4px}}
+
+/* 7.4 the card with the task, and room for everything around it */
+#how{position:absolute;left:50%;top:98px;transform:translate(-50%,-8px);width:min(460px,42vw);padding:10px 16px 11px;background:#08121ce0;border-left:4px solid #ffb02e;color:#fff;text-align:left;opacity:0;visibility:hidden;transition:opacity .25s,transform .25s,visibility .25s;pointer-events:none;z-index:4}#how.on{opacity:1;visibility:visible;transform:translate(-50%,0)}#how b{display:block;font:700 19px/1.15 var(--head);color:#ffcf7a}#how span{display:block;margin-top:3px;font:500 16px/1.35 Barlow}
+.touchy #how{top:47px;width:min(330px,42vw);padding:7px 12px 8px;pointer-events:auto}@media(max-width:790px){.touchy #how{width:min(300px,39vw)}}.touchy #how b{font-size:16px}.touchy #how span{font-size:14px;line-height:1.3}
+#ui:has(#how.on) #banner,#ui:has(#how.on) #opn,#ui.scoped #how{visibility:hidden}
+.touchy #opn{pointer-events:auto;padding:0 6px 6px}.touchy #opn:not(:empty)::after{content:"?";display:inline-block;width:18px;height:18px;margin-left:6px;border-radius:50%;background:#ffb02e;color:#1a1206;font:700 13px/18px Barlow;text-align:center;text-shadow:none;vertical-align:1px}
+#ui.touchy.ops #heal{left:12px!important;top:86px!important;right:auto;bottom:auto}#ui.touchy.ops #hud #feed,#ui.touchy.ops #foe.show~#feed{left:76px;top:88px;width:min(180px,22vw)}
+#ui.touchy.ops #foe{top:128px}#ui.touchy.ops:has(#how.on) #foe{top:140px}#ui.ops:not(.touchy):has(#how.on) #foe{top:200px}
+#ui:not(.touchy):has(#opb.on) #prompt{top:46%}#ui.touchy:has(#opb.on) #prompt{visibility:hidden}.touchy:has(#mg.on) :is(#tO,#tV,#tZ){visibility:hidden}#ui:has(#mg.on) #prompt,#ui:has(#mg.on) #opb{visibility:hidden}
+#mg .ms{margin:2px 0 7px;font:600 14px/1.2 Barlow;color:#ffcf7a}#mg .ms.ok{color:#6fe39a}#mg .fr[data-d]{height:46px;touch-action:none}#mg .fr u{pointer-events:none}#mg .fr i{pointer-events:none}.touchy #mg .fr i{width:5px;margin-left:-2.5px}.touchy #mg .fr i::after{content:"";position:absolute;left:50%;top:50%;width:26px;height:26px;margin:-13px;border-radius:50%;background:#ff8a2e55;border:2px solid #ff8a2e}
+.trh{display:block;margin-top:3px;color:#c9d6de;font:500 14px/1.3 Barlow}
+@media(max-width:700px){#ui.touchy.ops:has(#how.on) #foe{top:152px}}
+@media(orientation:landscape) and (max-height:345px){.touchy #mini{right:162px!important}.touchy #mdist{right:162px!important}.touchy #hud #mdist{right:162px}}
 #menu h1 .mk{display:inline-block;height:.86em;width:auto;margin:0 .14em -.1em 0;filter:drop-shadow(0 4px 18px #000a)}html.rot,html.rot body{overflow:hidden}html.rot body{position:fixed;left:0;top:0;transform-origin:0 0}#load svg{display:block;height:min(26vh,200px);margin:auto}
