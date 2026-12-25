@@ -220,7 +220,7 @@
 .ctl{display:grid;gap:12px}.ctr{display:grid;grid-template-columns:190px 1fr;gap:6px 14px;align-items:center}.ctr h3{margin:0;font-size:17px}.ctr .seg button small{display:block;font:500 12.5px/1.15 Barlow,sans-serif;opacity:.8;text-transform:none;letter-spacing:0}
 @media(max-height:620px){.ctr{grid-template-columns:1fr}}
 .mleg{list-style:none;margin:2px 0 10px;padding:0;font-size:14px;color:var(--dim)}.mleg li{display:flex;gap:8px;align-items:center;margin:4px 0}.mleg svg{flex:none;width:18px;height:18px;fill:#8fe3c0;stroke:none}.mleg svg rect{fill:#0b1620;stroke:#8fe3c0;stroke-width:1.6}.mleg .y svg{fill:#ffd23f}.mleg .y svg rect{stroke:#ffd23f}
-#tF{left:calc(var(--sl) + 26px);right:auto;top:auto;bottom:calc(var(--sb) + 168px);width:72px;height:72px;background:#f2544bb8;border-color:#ffd6d0d9;color:#fff;pointer-events:auto;opacity:var(--ba,.92)}
+#tF{left:calc(var(--sl) + 122px);right:auto;top:auto;bottom:calc(var(--sb) + 116px);width:60px;height:60px;background:#f2544bb8;border-color:#ffd6d0d9;color:#fff;pointer-events:auto;opacity:var(--ba,.92)}
 .riding #tF{display:none!important}
 .ctl .seg{display:grid;grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr)}.ctl .seg button{min-height:46px;padding:5px 8px}.ctl .seg button b{font-size:17px}
 @media(max-width:560px){.ctl{gap:7px}.ctl .seg button{min-height:42px;padding:3px 6px}.ctl .seg button b{font-size:15.5px}.ctr{grid-template-columns:110px 1fr}.ctr h3{font-size:15px}}
@@ -412,4 +412,11 @@
 #spd .nt{height:5px;margin-top:3px}#spd .nt u{background:#7fb8ff}#spd .nt.off u{background:#5b6b7a}
 .riding #power,.riding #hands0{visibility:hidden}
 .touchy.riding #spd{width:136px;padding:1px 6px 3px;background:none;border:0;bottom:4px;text-shadow:0 1px 4px #000,0 0 2px #000}.touchy.riding #spd b{font-size:25px}.touchy.riding #spd em{font-size:17px;line-height:25px}.touchy.riding #spd small{font-size:12.5px}.touchy.riding #spd>i{height:5px;margin-top:3px;background:#0009}.touchy.riding #spd>.nt{height:4px;margin-top:2px}.touchy.riding #spd p{font-size:12px;margin-top:3px}
+
+/* 8.2.1: the card of a mission never stays behind in another game, and on a phone every word stands in the narrow strip at the top, never on the picture */
+#ui:not(.ops) #how{display:none}
+#ui.touchy #say{bottom:auto;top:50px;width:min(330px,38vh)}#ui.touchy #say p{width:fit-content;font-size:12px;line-height:1.3;padding:1px 7px;background:#08121b80}
+#ui.touchy:not(.arena):not(.match) #banner{top:52px}#ui.touchy:not(.arena):not(.match) #banner h2{font-size:18px;line-height:1.1}#ui.touchy:not(.arena):not(.match) #banner p{font-size:11.5px;margin:1px 0 0}
+#ui.touchy:not(.ops):has(#banner.show) #say{top:94px}#ui.touchy:has(#ct.on) #say{top:98px}#ui.touchy:has(#ct.on):has(#banner.show) #say{top:136px}#ui.touchy.ops #how b{display:none}
+#ui.touchy:not(.ops) #hud #feed div:nth-last-child(n+2){display:none}@media(max-width:380px){#ui.touchy:has(#tF.on) #track>.tale1~*:nth-child(n+3),#ui.touchy:has(#tF.on) #track li:nth-child(n+3){display:none}}
 #menu h1 .mk{display:inline-block;height:.86em;width:auto;margin:0 .14em -.1em 0;filter:drop-shadow(0 4px 18px #000a)}html.rot,html.rot body{overflow:hidden}html.rot body{position:fixed;left:0;top:0;transform-origin:0 0}#load svg{display:block;height:min(26vw,200px);margin:auto}
