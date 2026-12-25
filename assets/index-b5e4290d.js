@@ -2683,11 +2683,12 @@ function wxRun(w,A,B,under){
   /* after the rain */w.aft=v.rain>.22?1:Math.max(0,(w.aft||0)-A/100);if(sky){const s=sky.u.sun.value,o=out?w.aft*(1-v.gloom)*MA(.04,.16,s.y)*MA(.72,.6,s.y)*N(1-v.fog):0;w.bow.visible=o>.03;if(w.bow.visible){w.u4.op.value=o*.25;const r0=Math.min(cam.far*.62,230);w.bow.position.copy(cam.position).addScaledVector(s,-r0);w.bow.scale.setScalar(r0*1.4281);w.bow.lookAt(cam.position)}}
   /* breath in the cold */if(P&&out&&!P.indoors&&g.state==="play"&&(g.survival?.ambient()??15)<5&&!g.cine&&(w.br=(w.br||0)-A)<0){w.br=P.running?1:2.7;const y=P.char?.root.rotation.y??P.yaw,s=Math.sin(y),c=Math.cos(y);for(let i=0;i<3;i++)g.powers?.fxs().mote({x:P.pos.x+s*.28,y:P.pos.y+1.56,z:P.pos.z+c*.28,vx:s*(.5+i*.2)+wx0*.3,vy:.12+i*.05,vz:c*(.5+i*.2)+wz*.3,c:"#56616b",s:.13+i*.05,T:.75+i*.12})}}
 /* ---- 8.5: the game as an app: a button to put it on the device, and new versions that come by themselves ---- */
+const ARGO=new URLSearchParams(location.search).get("go");
 const APPV="8.6",APPU={fresh:0,last:Date.now(),reg:null,
   start(){const S=navigator.serviceWorker;if(!S)return;const had=!!S.controller;addEventListener("load",()=>S.register("./sw.js",{updateViaCache:"none"}).then(r0=>{this.reg=r0}).catch(s=>console.warn("Offline support is not available",s)));
     S.addEventListener("controllerchange",()=>{if(had||this.fresh)this.fresh=1});
     const ask=n=>{if(navigator.onLine===!1||Date.now()-this.last<n*6e4)return;this.last=Date.now();this.reg?.update?.().catch(()=>{})};addEventListener("visibilitychange",()=>document.visibilityState==="visible"&&ask(5));addEventListener("online",()=>ask(5));setInterval(()=>ask(20),6e4)},
-  game(g){setInterval(()=>this.tick(g),2e3);const go=new URLSearchParams(location.search).get("go");if((go==="arena"||ARINV)&&g.state==="menu"&&!g.ui.current)g.ui.act("modal","arena")},
+  game(g){setInterval(()=>this.tick(g),2e3);if((ARGO==="arena"||ARINV)&&g.state==="menu"&&!g.ui.current)g.ui.act("modal","arena")},
   /** A finished new version is taken over in the menu only: never in the middle of a game, a room or while somebody types. */
   tick(g){if(!this.fresh||g.state!=="menu"||g.ui.current||g.arena?.on||g.arena?.net||g.net?.room||g.party||document.querySelector("#panel.show,#trail")||/INPUT|TEXTAREA|SELECT/.test(document.activeElement?.tagName||""))return;this.fresh=0;let t=0;try{t=+sessionStorage.getItem("sk-new")||0;if(Date.now()-t<18e4)return;sessionStorage.setItem("sk-new",Date.now())}catch{return}g.ui.toast?.("New version. One moment.","good");setTimeout(()=>location.reload(),900)}};
 const appOn=()=>!!navigator.standalone||matchMedia("(display-mode: standalone)").matches||matchMedia("(display-mode: fullscreen)").matches&&!document.fullscreenElement;
