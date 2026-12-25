@@ -413,10 +413,19 @@
 .riding #power,.riding #hands0{visibility:hidden}
 .touchy.riding #spd{width:136px;padding:1px 6px 3px;background:none;border:0;bottom:4px;text-shadow:0 1px 4px #000,0 0 2px #000}.touchy.riding #spd b{font-size:25px}.touchy.riding #spd em{font-size:17px;line-height:25px}.touchy.riding #spd small{font-size:12.5px}.touchy.riding #spd>i{height:5px;margin-top:3px;background:#0009}.touchy.riding #spd>.nt{height:4px;margin-top:2px}.touchy.riding #spd p{font-size:12px;margin-top:3px}
 
+/* 8.3 the Earth and its tables */
+.ert{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(210px,1fr);gap:16px;align-items:start}.erth{width:100%;height:auto;display:block;border:1px solid #ffffff2a}.erth .pin{cursor:pointer;outline:none}.erth .pin text{font:600 12px Barlow,sans-serif;fill:#f2f7fb;text-anchor:middle;paint-order:stroke;stroke:#0b1a24;stroke-width:3px}.erth .pin.on path,.erth .pin:hover path,.erth .pin:focus-visible path{stroke:#fff;stroke-width:2.4}.erth .pin.on text{fill:#ffcf7a}
+.ertc h2{margin:0 0 4px}.ertc p{margin:0 0 7px}.ertc .row{display:flex;flex-wrap:wrap;gap:8px}
+.fd button{display:grid;grid-template-columns:1fr auto;gap:1px 12px;text-align:left}.fd button span{grid-column:1;font-size:.86em;opacity:.8}.fd button em{grid-row:1/3;grid-column:2;align-self:center;font-style:normal;color:#ffcf7a}
+@media(max-height:640px){.ert{grid-template-columns:1fr}}
+
 /* 8.2.1: the card of a mission never stays behind in another game, and on a phone every word stands in the narrow strip at the top, never on the picture */
 #ui:not(.ops) #how{display:none}
 #ui.touchy #say{bottom:auto;top:50px;width:min(330px,38vh)}#ui.touchy #say p{width:fit-content;font-size:12px;line-height:1.3;padding:1px 7px;background:#08121b80}
 #ui.touchy:not(.arena):not(.match) #banner{top:52px}#ui.touchy:not(.arena):not(.match) #banner h2{font-size:18px;line-height:1.1}#ui.touchy:not(.arena):not(.match) #banner p{font-size:11.5px;margin:1px 0 0}
 #ui.touchy:not(.ops):has(#banner.show) #say{top:94px}#ui.touchy:has(#ct.on) #say{top:98px}#ui.touchy:has(#ct.on):has(#banner.show) #say{top:136px}#ui.touchy.ops #how b{display:none}
 #ui.touchy:not(.ops) #hud #feed div:nth-last-child(n+2){display:none}@media(max-width:380px){#ui.touchy:has(#tF.on) #track>.tale1~*:nth-child(n+3),#ui.touchy:has(#tF.on) #track li:nth-child(n+3){display:none}}
+/* 8.3 computer: spoken words stand under the figure, not across it; notes stay off the number under the map */
+#ui:not(.touchy) #say{bottom:88px}#ui:not(.touchy) #say:has(p+p+p) p:nth-last-child(n+3){display:none}
+@media(max-height:1100px){#ui:not(.touchy):not(.ops) #hud #feed{top:182px}}
 #menu h1 .mk{display:inline-block;height:.86em;width:auto;margin:0 .14em -.1em 0;filter:drop-shadow(0 4px 18px #000a)}html.rot,html.rot body{overflow:hidden}html.rot body{position:fixed;left:0;top:0;transform-origin:0 0}#load svg{display:block;height:min(26vw,200px);margin:auto}
