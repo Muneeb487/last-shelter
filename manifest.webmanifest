@@ -35,6 +35,8 @@
     }
   ],
   "lang": "en",
+  "launch_handler": {"client_mode": "navigate-existing"},
+  "shortcuts": [{"name": "Power Survival Arena", "short_name": "Arena", "url": "./?go=arena", "icons": [{"src": "./icons/icon-192.png", "sizes": "192x192"}]}],
   "screenshots": [
     {
       "src": "./shots/wide.jpg",
