@@ -384,4 +384,18 @@
 @media(orientation:landscape) and (max-width:700px) and (min-height:346px){#ui.touchy #mini{width:80px;height:80px}}
 .touchy #how,.touchy #opn{touch-action:none}
 @media(orientation:landscape){#ui.touchy:has(#status>*) #track{margin-top:26px}}
+
+/* 7.9 a mission speaks quietly: one short line for the task, everything else small and at the edge, the middle stays free */
+#ui.touchy.ops #score{top:7px;gap:3px;font-size:14.5px}#ui.touchy.ops #score span{padding:5px 9px;min-width:32px;gap:5px}#ui.touchy.ops #score small{font-size:11px}
+#ui.touchy.ops #opn{top:34px;left:50%;font-size:12.5px;max-width:34vw;line-height:1.2}#ui.touchy.ops #opn:not(:empty)::after{width:15px;height:15px;font-size:11px;line-height:15px;margin-left:5px}
+#ui.touchy.ops #vitals{grid-template-columns:min(150px,19vw) auto}#ui.touchy.ops #vitals .hp{height:10px}#ui.touchy.ops #heal{width:36px;height:36px}
+#ui.touchy.ops #how{left:12px;top:56px;width:min(236px,29vw);padding:5px 9px 6px;border-left-width:3px;background:#08121bc4;transform:translateX(-8px)}#ui.touchy.ops #how.on{transform:none}#ui.touchy.ops #how b{font-size:12.5px}#ui.touchy.ops #how span{font-size:11.5px;line-height:1.28;margin-top:1px}#ui.touchy.ops:has(#how.on) #opn{visibility:visible}
+#ui.touchy.ops #hud #feed{left:12px;right:auto;top:58px;transform:none;width:min(236px,29vw);align-items:flex-start;gap:3px}#ui.touchy.ops #hud #feed div{font-size:11.5px;line-height:1.28;padding:4px 8px;background:#08121bb0;max-width:100%}#ui.touchy.ops #hud #feed div:nth-last-child(n+3){display:none}#ui.touchy.ops:has(#how.on) #hud #feed{visibility:hidden}
+#ui.touchy.ops #banner{top:58px}#ui.touchy.ops #banner h2{font-size:17px;line-height:1.1}#ui.touchy.ops #banner p{font-size:11px;margin:1px 0 0}
+#ui.touchy.ops #opb{bottom:auto;top:62px;left:50%;width:min(190px,26vw);font-size:12px;gap:3px;text-shadow:0 1px 4px #000}#ui.touchy.ops #opb i{height:4px}#ui.touchy.ops:has(#opb.on) #banner{visibility:hidden}
+#ui.touchy.ops #say{bottom:auto;top:84px;width:min(330px,38vw)}#ui.touchy.ops #say p{font-size:12px;line-height:1.3;padding:1px 7px;background:#08121b80}
+#ui.touchy.ops #hot button{width:38px;height:38px;opacity:.82}#ui.touchy.ops #hot button.on{opacity:1}#ui.touchy.ops #hot,#ui.touchy.ops #hot.gr{max-width:min(calc(100% - 430px),252px)}#ui.touchy.ops #gun{transform-origin:50% 100%;scale:.82}
+#ui.touchy.ops #foe{top:118px}
+#ui.ops:not(.touchy) #how{width:min(360px,30vw);padding:8px 13px 9px}#ui.ops:not(.touchy) #how b{font-size:15.5px}#ui.ops:not(.touchy) #how span{font-size:13.5px}#ui.ops:not(.touchy) #banner h2{font-size:32px}#ui.ops:not(.touchy) #banner p{font-size:15px}#ui.ops:not(.touchy) #say p{font-size:14px}
+#ui.touchy.ops #say p{width:fit-content}
 #menu h1 .mk{display:inline-block;height:.86em;width:auto;margin:0 .14em -.1em 0;filter:drop-shadow(0 4px 18px #000a)}html.rot,html.rot body{overflow:hidden}html.rot body{position:fixed;left:0;top:0;transform-origin:0 0}#load svg{display:block;height:min(26vh,200px);margin:auto}
