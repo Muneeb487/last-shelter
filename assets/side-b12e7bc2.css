@@ -525,4 +525,9 @@
 .soul~.stack{gap:8px!important}.soul~.stack button{padding:9px 14px;margin:0!important}
 .rec em.dn{color:#8fd6a4}
 .facs{display:grid;gap:10px}.facs>div{display:grid;grid-template-columns:1fr auto;gap:4px 10px;font-size:14px}.facs .sb{grid-column:1/-1}.facs p{grid-column:1/-1;margin:0}.facs em{font-style:normal;color:#8fd6a4}.facs button{grid-column:1/-1}.tale1.evt i{background:#5ac8ff}.tale1.job i{background:#8fd6a4}
+
+/* 10.5: on a phone the list holds what matters now, and what people say never lies on top of a message */
+#ui.touchy #track .job~.job,#ui.touchy #track:has(.evt) .nst,#ui.touchy #track:has(.job):has(.evt) .tale1:not(.job):not(.evt):not(.bty){display:none}
+body:has(#ui.touchy):has(#say p) #feed{top:84px!important}
+body:has(#ui.touchy):has(#say p~p) #feed{top:106px!important}
 #menu h1 .mk{display:inline-block;height:.86em;width:auto;margin:0 .14em -.1em 0;filter:drop-shadow(0 4px 18px #000a)}html.rot,html.rot body{overflow:hidden}html.rot body{position:fixed;left:0;top:0;transform-origin:0 0}#load svg{display:block;height:min(26vw,200px);margin:auto}
