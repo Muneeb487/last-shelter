@@ -25,6 +25,7 @@ import{Z as o,ah as n,ai as r,aj as s,ak as l,al as p,am as g,a5 as f,an as _,aa
 
 		varying vec2 vUv;
 
+		vec3 skG(vec3 c){ c=clamp(c,0.,1.); float l=dot(c,vec3(.2126,.7152,.0722)),x=max(c.r,max(c.g,c.b)),s=(x-min(c.r,min(c.g,c.b)))/(x+.0001); c=mix(vec3(l),c,.97-.34*smoothstep(.4,.95,s)); c*=mix(vec3(.92,.985,1.07),vec3(1.045,1.,.94),smoothstep(.01,.45,l)); return mix(c,c*c*(3.-2.*c),.12); }
 		void main() {
 
 			vec4 c0 = texture2D( tDiffuse, vUv ); vec3 a1 = texture2D( tDiffuse, vUv + vec2( px.x, 0. ) ).rgb, a2 = texture2D( tDiffuse, vUv - vec2( px.x, 0. ) ).rgb, a3 = texture2D( tDiffuse, vUv + vec2( 0., px.y ) ).rgb, a4 = texture2D( tDiffuse, vUv - vec2( 0., px.y ) ).rgb;
@@ -47,11 +48,11 @@ import{Z as o,ah as n,ai as r,aj as s,ak as l,al as p,am as g,a5 as f,an as _,aa
 
 			#elif defined( ACES_FILMIC_TONE_MAPPING )
 
-				gl_FragColor.rgb = ACESFilmicToneMapping( gl_FragColor.rgb );
+				gl_FragColor.rgb = ACESFilmicToneMapping( gl_FragColor.rgb ); gl_FragColor.rgb = skG( gl_FragColor.rgb );
 
 			#elif defined( AGX_TONE_MAPPING )
 
-				gl_FragColor.rgb = AgXToneMapping( gl_FragColor.rgb );
+				gl_FragColor.rgb = AgXToneMapping( gl_FragColor.rgb ); gl_FragColor.rgb = skG( gl_FragColor.rgb );
 
 			#elif defined( NEUTRAL_TONE_MAPPING )
 

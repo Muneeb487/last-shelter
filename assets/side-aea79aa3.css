@@ -451,7 +451,7 @@
 /* ---- 8.9: the screen of a computer. The middle belongs to the game; everything else is small, sits at the edge and says one thing. ---- */
 #gb{display:none}
 #ui:not(.touchy) #gb{display:flex;gap:4px;position:absolute;right:18px;bottom:18px;pointer-events:none}#ui:not(.touchy) #gb:empty{display:none}
-#ui:not(.touchy) #gun.on~#gb{bottom:88px}#ui:not(.touchy) #pow.on~#gb{bottom:134px}#ui:not(.touchy) #gun.on~#pow.on~#gb{bottom:204px}
+#ui:not(.touchy) #gun.on~#gb{bottom:88px}#ui:not(.touchy) #pow.on~#gb{bottom:98px}#ui:not(.touchy) #gun.on~#pow.on~#gb{bottom:174px}
 #gb span{display:grid;justify-items:center;gap:2px;width:44px;padding:5px 0 4px;background:#08121c99;border-radius:4px}#gb svg{width:19px;height:19px;fill:none;stroke:#eaf3f7;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
 #gb i{font:500 11px/1 Barlow,sans-serif;color:#cfdce4}#gb .kb{font:600 11px/1 Barlow,sans-serif;color:#fff;background:#ffffff24;border-radius:3px;padding:2px 5px;min-width:8px;text-align:center}
 #gb .on{background:#ffb02e}#gb .on svg{stroke:#1a1206}#gb .on i,#gb .on .kb{color:#1a1206}
@@ -484,4 +484,12 @@
 /* an open menu is in front of everything the game says */
 #ui:has(#panel.show) :is(#how,#opb,#opn,#banner,#say,#radio,#week,#feed,#clk){visibility:hidden!important}
 #ui.ops:not(.touchy) #how{width:min(300px,26vh);padding:6px 11px 7px;background:#08121cb8;border-left-width:3px}#ui.ops:not(.touchy) #how b{font-size:14px}#ui.ops:not(.touchy) #how span{font-size:12.5px;line-height:1.3}
+/* the wheel of powers */
+#pwh{position:absolute;left:50%;top:50%;width:0;height:0;opacity:0;visibility:hidden;transition:opacity .1s;pointer-events:none;z-index:4}#pwh.on{opacity:1;visibility:visible}
+#pwh:before{content:"";position:absolute;left:0;top:0;width:calc(var(--r)*2 + 92px);height:calc(var(--r)*2 + 92px);transform:translate(-50%,-50%);border-radius:50%;background:radial-gradient(circle,#08121ce0 0 34%,#08121c9c 36% 100%)}
+#pwh span{position:absolute;left:0;top:0;width:58px;height:58px;display:grid;place-items:center;border-radius:50%;background:#0d1a26;border:2px solid #ffffff2e}#pwh svg{width:30px;height:30px;fill:none;stroke:var(--c);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}#pwh .sel{background:var(--c);border-color:#fff;scale:1.16}#pwh .sel svg{stroke:#0a141d}
+#pwh div{position:absolute;left:0;top:0;width:150px;transform:translate(-50%,-50%);text-align:center;color:#fff}#pwh b{display:block;font:700 20px/1.1 "Barlow Condensed",sans-serif}#pwh small{display:block;font:500 12.5px/1.3 Barlow,sans-serif;color:#cfdce4;margin-top:4px}
+/* the powers you own, small, beside the weapon */
+#ui:not(.touchy) #pow{width:auto;max-width:330px;padding:6px 10px 7px;background:linear-gradient(270deg,#08121cc0,#08121c00);border:0;text-align:right}#ui:not(.touchy) #pow .row{justify-content:flex-end;gap:4px;margin:0 0 3px}#ui:not(.touchy) #pow .row button{width:28px;height:28px;padding:4px;min-width:0;min-height:0}#ui:not(.touchy) #pow p{margin:0;font-size:14px}#ui:not(.touchy) #pow .gauge{height:4px;margin-top:4px}
+@media(max-width:700px){#ui:not(.touchy) #pow.on~#hk span:nth-child(n+7):not(.f1){display:none}}
 #menu h1 .mk{display:inline-block;height:.86em;width:auto;margin:0 .14em -.1em 0;filter:drop-shadow(0 4px 18px #000a)}html.rot,html.rot body{overflow:hidden}html.rot body{position:fixed;left:0;top:0;transform-origin:0 0}#load svg{display:block;height:min(26vw,200px);margin:auto}
