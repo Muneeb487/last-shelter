@@ -448,4 +448,37 @@
 #arname{width:150px;min-height:38px;padding:6px 10px;font:600 15px Barlow;color:#fff;background:#0c1824;border:1px solid #ffffff3a;border-radius:5px}.arin{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;margin:0 0 10px}.arin .go{margin:0}.arin .arnf{display:inline-flex;gap:8px;align-items:center}
 @media(min-height:481px) and (max-height:1100px) and (min-width:761px){.arhero #stage3d{height:min(30vh,230px)!important}#ui .arhome{position:relative;min-height:calc(min(30vh,230px) + 250px)}#ui .arhome .arhero{padding-bottom:0}#ui .arhome .arhero .arzs,#ui .arhome .arhero .arnm>p{display:none}#ui .arhome .arplay{position:absolute;left:0;top:calc(min(30vh,230px) + 100px);width:var(--ahw,36%);margin:0;height:52px;min-height:0;font-size:19px}#ui .arhome .aron{position:absolute;left:0;top:calc(min(30vh,230px) + 160px);width:var(--ahw,36%);margin:0}}
 @media(max-height:372px){.arhero #stage3d{height:74px!important}#ui .arhome .arplay{top:114px;height:42px}.aron{top:160px}.aron button{height:38px;min-height:38px}}
+/* ---- 8.9: the screen of a computer. The middle belongs to the game; everything else is small, sits at the edge and says one thing. ---- */
+#gb{display:none}
+#ui:not(.touchy) #gb{display:flex;gap:4px;position:absolute;right:18px;bottom:18px;pointer-events:none}#ui:not(.touchy) #gb:empty{display:none}
+#ui:not(.touchy) #gun.on~#gb{bottom:88px}#ui:not(.touchy) #pow.on~#gb{bottom:134px}#ui:not(.touchy) #gun.on~#pow.on~#gb{bottom:204px}
+#gb span{display:grid;justify-items:center;gap:2px;width:44px;padding:5px 0 4px;background:#08121c99;border-radius:4px}#gb svg{width:19px;height:19px;fill:none;stroke:#eaf3f7;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+#gb i{font:500 11px/1 Barlow,sans-serif;color:#cfdce4}#gb .kb{font:600 11px/1 Barlow,sans-serif;color:#fff;background:#ffffff24;border-radius:3px;padding:2px 5px;min-width:8px;text-align:center}
+#gb .on{background:#ffb02e}#gb .on svg{stroke:#1a1206}#gb .on i,#gb .on .kb{color:#1a1206}
+/* life and needs: one low block */
+#ui:not(.touchy) #vitals{width:236px;padding:0;background:none;border:0;bottom:18px}#ui:not(.touchy) #needs{margin:0 0 8px;gap:7px;justify-content:flex-start}#ui:not(.touchy) #needs div{width:34px;height:34px;background-color:#08121c99;border-radius:50%}
+#ui:not(.touchy) #hpn{text-shadow:0 1px 4px #000c;font-size:14px}#ui:not(.touchy) #hpn b{font-size:24px}#ui:not(.touchy) #vitals .hp{height:9px;margin-top:5px;background:#08121cb0}
+/* weapon */
+#ui:not(.touchy) #gun{width:auto;min-width:150px;height:62px;padding:7px 12px 8px;background:linear-gradient(270deg,#08121cd0,#08121c00);border-right-width:2px}#ui:not(.touchy) #gun b{font-size:34px}#ui:not(.touchy) #gun span{font-size:18px}#ui:not(.touchy) #gun p{font-size:14px;margin-top:2px}
+#ui:not(.touchy) #pow{bottom:18px}#ui:not(.touchy) #gun.on~#pow{bottom:88px}
+/* the task: what to do now, no box */
+#ui:not(.touchy) #track{background:linear-gradient(90deg,#08121ca8,#08121c00 92%);padding:7px 34px 8px 12px;width:auto;max-width:300px;text-shadow:0 1px 3px #000a}#ui:not(.touchy) #track h4{font-size:15px;margin:3px 0 1px}#ui:not(.touchy) #track li{font-size:14px;line-height:1.3}
+#ui:not(.touchy) #track li.ok,#ui:not(.touchy) #track li:not(.ok)~li:not(.ok){display:none}#ui:not(.touchy) #track .day{display:none}#ui:not(.touchy) #track .tale1,#ui:not(.touchy) #track .nst,#ui:not(.touchy) #track .bty{font-size:15px;line-height:1.35}
+.ops:not(.touchy) #optk:not(:empty){width:250px;padding:7px 26px 8px 12px;background:linear-gradient(90deg,#08121cb0,#08121c00 94%);border-left-width:2px;text-shadow:0 1px 3px #000a}#ui:not(.touchy) #optk h4{font-size:17px;margin:0 0 3px}#ui:not(.touchy) #optk li{display:none;font-size:14px;padding:1px 0}#ui:not(.touchy) #optk li.now,#ui:not(.touchy) #optk li.now+li{display:flex}#ui:not(.touchy) #optk li.now+li{opacity:.6}#ui:not(.touchy) #optk li:before{width:17px;height:17px;font-size:11px}
+/* messages: two short lines beside the map, never in the picture */
+#ui:not(.touchy) #hud #feed{top:16px!important;right:166px!important;left:auto;width:236px!important;gap:4px;align-items:flex-end}#ui:not(.touchy) #hud #feed div{font:500 13px/1.3 Barlow,sans-serif;padding:5px 9px;background:#08121c9c;max-width:100%}#ui:not(.touchy) #hud #feed img{width:18px;height:18px}#ui:not(.touchy) #hud #feed div:nth-last-child(n+3){display:none}#ui.arena:not(.touchy) #hud #feed{top:56px!important}
+#ui:not(.touchy) #banner{top:max(17%,108px)!important}#ui:not(.touchy) #banner h2,#ui.ops:not(.touchy) #banner h2{font-size:clamp(22px,2.2vw,34px)}#ui:not(.touchy) #banner p,#ui.ops:not(.touchy) #banner p{font-size:14px;margin:0}
+#ui:not(.touchy) #week{top:auto;bottom:112px;width:min(340px,30vw);padding:8px 14px;background:#08121cc0}#ui:not(.touchy) #week h2{font-size:18px}#ui:not(.touchy) #week p{font-size:13px;line-height:1.3}#ui:not(.touchy) #week .dim{display:none}
+#ui:not(.touchy) #radio{width:min(400px,36vw);padding:6px 12px;font-size:13.5px;line-height:1.35;background:#08121cb0}#ui:not(.touchy) #radio b{display:inline;font-size:13.5px;margin-right:6px}#ui:not(.touchy) #say p{font-size:14px;background:#08121b90}
+#ui:not(.touchy) #clk{font-size:13px;padding:5px 11px;bottom:84px;background:#08121cb0;border-color:#ffb02e80}#ui:not(.touchy) #prompt{font-size:14px}
+#ui:not(.touchy) #gog b{top:58px;font-size:15px}#ui:not(.touchy) #gog span{top:75px;font-size:13px}
+/* the tools that are really there */
+#ui:not(.touchy) #hot button.none{display:none}#ui:not(.touchy) #hot button{width:44px;height:44px}#ui:not(.touchy) #compass{opacity:.85}
+/* the list of keys: for the first minute, or with F1 */
+#ui:not(.touchy) #hk{right:18px;bottom:auto!important;top:178px;width:204px;gap:0;padding:6px 10px;background:#08121ca0;border-right-width:2px}#ui:not(.touchy) #hk span{min-height:19px}#ui:not(.touchy) #hk i{font-size:12.5px}#ui:not(.touchy) #hk .kb{font-size:11px;padding:2px 5px}#ui:not(.touchy) #hk.min{background:none;border:0;padding:0;width:auto}#ui:not(.touchy) #hk.min i{text-shadow:0 1px 3px #000}
+#ui.riding:not(.touchy) #hk{top:178px}@media(max-height:620px){#ui:not(.touchy) #mini{width:112px;height:112px}#ui:not(.touchy) #mdist{top:131px}#ui:not(.touchy) #hk{top:154px}#ui:not(.touchy) #hud #feed{right:146px!important}#ui:not(.touchy) #hk span:nth-child(n+8):not(.f1){display:none}}
+#ui.scoped:not(.touchy) #gb{opacity:.8}#ui.scoped:not(.touchy) #gb span:not(:nth-child(-n+3)){display:none}
+#ui:not(.touchy) #needs div:not([data-c]):after,#ui:not(.touchy) #needs div:before{display:none!important}
+/* what to do at this spot: under the clock, not over the player */
+#ui.ops:not(.touchy) #opb{top:96px;bottom:auto;width:min(420px,40vw);font-size:14.5px;text-shadow:0 1px 4px #000}#ui.ops:not(.touchy):has(#opb.on) #banner{visibility:hidden}
 #menu h1 .mk{display:inline-block;height:.86em;width:auto;margin:0 .14em -.1em 0;filter:drop-shadow(0 4px 18px #000a)}html.rot,html.rot body{overflow:hidden}html.rot body{position:fixed;left:0;top:0;transform-origin:0 0}#load svg{display:block;height:min(26vh,200px);margin:auto}
