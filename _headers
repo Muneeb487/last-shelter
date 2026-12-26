@@ -1,4 +1,9 @@
 /*
+  Content-Security-Policy: default-src 'self'; script-src 'self' 'wasm-unsafe-eval' https://www.googletagmanager.com 'sha256-RB+neR6j9BLHS6OB5k3ojpnD02ZEcplTWQ4LJ5DPaqY=' 'sha256-fMBPvjz5HnGAEvO1yx6ec9zj+4dV47nZYIUKSvWLzJw=' 'sha256-6IHRGP59bmUAyaH0fC7kLxtb7fW13tI+irwhyYKaesE='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://www.googletagmanager.com https://*.google-analytics.com https://*.googleusercontent.com; font-src 'self' data:; media-src 'self' data: blob:; connect-src 'self' data: blob: https://vplppdvsepjwkojlhnto.supabase.co wss://vplppdvsepjwkojlhnto.supabase.co https://*.google-analytics.com https://*.analytics.google.com https://www.googletagmanager.com wss://*.onrender.com https://*.onrender.com; worker-src 'self' blob:; object-src 'none'; base-uri 'self'; form-action 'self' https://vplppdvsepjwkojlhnto.supabase.co https://accounts.google.com; frame-ancestors 'self'
+  X-Frame-Options: SAMEORIGIN
+  Strict-Transport-Security: max-age=31536000
+  Permissions-Policy: camera=(), geolocation=(), payment=(), usb=()
+  Cross-Origin-Opener-Policy: same-origin-allow-popups
   X-Content-Type-Options: nosniff
   Referrer-Policy: strict-origin-when-cross-origin
 /assets/index-*
