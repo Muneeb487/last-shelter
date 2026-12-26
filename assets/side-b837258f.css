@@ -481,4 +481,7 @@
 #ui:not(.touchy) #needs div:not([data-c]):after,#ui:not(.touchy) #needs div:before{display:none!important}
 /* what to do at this spot: under the clock, not over the player */
 #ui.ops:not(.touchy) #opb{top:96px;bottom:auto;width:min(420px,40vh);font-size:14.5px;text-shadow:0 1px 4px #000}#ui.ops:not(.touchy):has(#opb.on) #banner{visibility:hidden}
+/* an open menu is in front of everything the game says */
+#ui:has(#panel.show) :is(#how,#opb,#opn,#banner,#say,#radio,#week,#feed,#clk){visibility:hidden!important}
+#ui.ops:not(.touchy) #how{width:min(300px,26vh);padding:6px 11px 7px;background:#08121cb8;border-left-width:3px}#ui.ops:not(.touchy) #how b{font-size:14px}#ui.ops:not(.touchy) #how span{font-size:12.5px;line-height:1.3}
 #menu h1 .mk{display:inline-block;height:.86em;width:auto;margin:0 .14em -.1em 0;filter:drop-shadow(0 4px 18px #000a)}html.rot,html.rot body{overflow:hidden}html.rot body{position:fixed;left:0;top:0;transform-origin:0 0}#load svg{display:block;height:min(26vw,200px);margin:auto}
