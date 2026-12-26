@@ -492,4 +492,10 @@
 /* the powers you own, small, beside the weapon */
 #ui:not(.touchy) #pow{width:auto;max-width:330px;padding:6px 10px 7px;background:linear-gradient(270deg,#08121cc0,#08121c00);border:0;text-align:right}#ui:not(.touchy) #pow .row{justify-content:flex-end;gap:4px;margin:0 0 3px}#ui:not(.touchy) #pow .row button{width:28px;height:28px;padding:4px;min-width:0;min-height:0}#ui:not(.touchy) #pow p{margin:0;font-size:14px}#ui:not(.touchy) #pow .gauge{height:4px;margin-top:4px}
 @media(max-height:700px){#ui:not(.touchy) #pow.on~#hk span:nth-child(n+7):not(.f1){display:none}}
+
+/* 9.2: where the tank's gun points, and the health of a vehicle */
+#tkm{position:absolute;left:0;top:0;width:0;height:0;display:none;pointer-events:none}#tkm:before{content:"";position:absolute;left:-13px;top:-13px;width:22px;height:22px;border:2px solid #ffcf7a;border-radius:50%;box-shadow:0 0 3px #000a}#tkm.on:before{border-color:#7dffb0}#tkm.ld:before{border-style:dashed;opacity:.7}
+#spd p.vh{margin-top:4px;color:#e6eef3}#spd p.vh b{font:700 15px/1 var(--head);float:right;color:#8ff0b4}#spd p.vh.low b{color:#ff7a6e}
+.touchy.tanker #drv .sld{display:grid}.touchy.tanker #drv .sld span{font-size:0}.touchy.tanker #drv .sld span:after{content:"MG";font-size:13px}
+.touchy.tanker #drv .pd.sld{right:22px;bottom:122px}
 #menu h1 .mk{display:inline-block;height:.86em;width:auto;margin:0 .14em -.1em 0;filter:drop-shadow(0 4px 18px #000a)}html.rot,html.rot body{overflow:hidden}html.rot body{position:fixed;left:0;top:0;transform-origin:0 0}#load svg{display:block;height:min(26vh,200px);margin:auto}
