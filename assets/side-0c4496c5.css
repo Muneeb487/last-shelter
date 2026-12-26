@@ -498,4 +498,7 @@
 #spd p.vw{margin-top:4px;color:#e6eef3}#spd p.vw b{font:700 15px/1 var(--head);float:right;color:#8ff0b4}#spd p.vw.low b{color:#ff7a6e}
 .touchy.tanker #drv .sld{display:grid}.touchy.tanker #drv .sld span{font-size:0}.touchy.tanker #drv .sld span:after{content:"MG";font-size:13px}
 .touchy.tanker #drv .pd.sld{right:22px;bottom:122px}
+
+/* 9.3: the ranking of the week */
+.arwk{display:grid;grid-template-columns:1.4fr 1fr;gap:28px}.arwk h2{margin:0}.arwk ol{list-style:none;margin:10px 0;padding:0}.arwk li{display:flex;align-items:baseline;gap:12px;padding:8px 12px;border-bottom:1px solid #ffffff1c}.arwk li b{width:28px;font:700 18px/1 var(--head);color:#ffb02e}.arwk li span{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.arwk li small{color:#9fb3c0}.arwk li em{font:700 18px/1 var(--head);font-style:normal;min-width:48px;text-align:right}.arwk li.me{background:#ffb02e26}@media(max-height:700px){.arwk{grid-template-columns:1fr}}
 #menu h1 .mk{display:inline-block;height:.86em;width:auto;margin:0 .14em -.1em 0;filter:drop-shadow(0 4px 18px #000a)}html.rot,html.rot body{overflow:hidden}html.rot body{position:fixed;left:0;top:0;transform-origin:0 0}#load svg{display:block;height:min(26vw,200px);margin:auto}
