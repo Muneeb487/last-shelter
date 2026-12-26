@@ -523,4 +523,5 @@
 .rdh{margin:16px 0 6px}.road{display:grid;gap:8px;margin-bottom:12px}.road>div{padding:10px 12px;border-left:3px solid #3b4b57;background:#ffffff0a}.road .now{border-color:#ffb02e}.road .own{border-color:#4f9d6b;display:flex;gap:10px;align-items:baseline}.road p{margin:4px 0}.road ul{list-style:none;margin:6px 0;padding:0}.road li{display:flex;justify-content:space-between;gap:12px;padding:3px 0}.road li i{font-style:normal}.road li.ok{color:#8fd6a4}.road .far{opacity:.6}
 .soul{margin:0 0 12px;font-size:14px}.soul p{margin:6px 0 0}.sb{height:6px;border-radius:3px;background:linear-gradient(90deg,#c9482f,#8a8f92 45%,#8a8f92 55%,#4f9d6b);position:relative}.sb i{position:absolute;top:-4px;width:4px;height:14px;margin-left:-2px;background:#fff;border-radius:2px}
 .soul~.stack{gap:8px!important}.soul~.stack button{padding:9px 14px;margin:0!important}
+.rec em.dn{color:#8fd6a4}
 #menu h1 .mk{display:inline-block;height:.86em;width:auto;margin:0 .14em -.1em 0;filter:drop-shadow(0 4px 18px #000a)}html.rot,html.rot body{overflow:hidden}html.rot body{position:fixed;left:0;top:0;transform-origin:0 0}#load svg{display:block;height:min(26vh,200px);margin:auto}
