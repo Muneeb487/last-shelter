@@ -530,4 +530,11 @@
 #ui.touchy #track .job~.job,#ui.touchy #track:has(.evt) .nst,#ui.touchy #track:has(.job):has(.evt) .tale1:not(.job):not(.evt):not(.bty){display:none}
 body:has(#ui.touchy):has(#say p) #feed{top:84px!important}
 body:has(#ui.touchy):has(#say p~p) #feed{top:106px!important}
+
+/* 11.0: a line of words in a grid takes the whole line; three levels stand side by side; what is locked can still be read */
+.grid>p,.pwl>p,.heroes>p{grid-column:1/-1}
+.oph .seg.sm{grid-template-columns:repeat(3,auto);margin:0}
+.lock{opacity:.68}
+.form label+p,.form p.small{margin:-6px 0 0}
+.opl .lock{opacity:.8}.opl .lock button:disabled{opacity:.8}
 #menu h1 .mk{display:inline-block;height:.86em;width:auto;margin:0 .14em -.1em 0;filter:drop-shadow(0 4px 18px #000a)}html.rot,html.rot body{overflow:hidden}html.rot body{position:fixed;left:0;top:0;transform-origin:0 0}#load svg{display:block;height:min(26vh,200px);margin:auto}
