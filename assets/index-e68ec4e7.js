@@ -2674,6 +2674,8 @@ L.spawn=function(...a){const e=s1.apply(this,a);return e};
 L.kill=function(A,...a){A.pc&&foeFx(this.g).brk(A);A.shd=0;A.fdash=null;return k1.call(this,A,...a)};
 L.clear=function(){this.g.foeP?.clear();return c1.call(this)};
 L.update=function(A){const r0=u1.call(this,A);this.g.powers?.fxs&&foeFx(this.g).update(A);return r0}}
+/* 11.2: nobody is ever only a gun. A light rig (town guards, people, arena fighters) hides its stand-in body until its model arrives, so on a slow line a guard was a rifle walking alone. Now the gun waits with the body, and after 1.5 s without a model the plain body shows. */
+{const P=bB.prototype,u0=P.update;P.update=function(A,B){const r0=u0.call(this,A,B);if(this.isLite&&!this.m&&!this.plain&&this.mesh&&!this.mesh.visible&&!this.ink?.visible){const t=performance.now();this.bt0??=t;if(t-this.bt0>1500){this.plain=!0;try{this.fit()}catch{}}if(this.hand&&this.hand.visible){this.hand.visible=!1;this.hidH=!0}}else if(this.hidH){this.hidH=!1;this.hand&&(this.hand.visible=!0)}return r0}}
 /* ---- 8.1: enemies with a head and a heart. They remember how this player fights and prepare for it, they work together, they take cover, they grieve, and three of them come back again and again. ---- */
 const MINDK=["far","near","power","ride","boom","sly"],MINDT={
   far:"They have talked about you: you shoot from far away. Now they run in zigzag, throw smoke and call shells.",
