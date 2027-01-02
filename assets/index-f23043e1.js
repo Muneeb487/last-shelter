@@ -6476,6 +6476,7 @@ const Back={
 {
 const mvSafe=f=>{try{f()}catch(e){}};
 const mvOk=g=>g.S&&!g.match?.on&&["story","hardcore","endless","challenge"].includes(g.S.mode);
+const mvW=new d();
 const mvId=e=>e.pwr||(e.t==="bandit"?null:BEASTP[e.t]);
 const mvAlien=t=>t==="scout"||t==="brute"||t==="drone";
 
@@ -6509,6 +6510,46 @@ function mvAbsorb(P,g,q,c){
       e.mv0=e.st}
     if(e.rr){const f=e.rr;f.t+=dt;if(f.t>=f.T){r.scale.copy(f.s);e.rr=null}else{const k=Math.sin(Math.PI*Math.min(1,f.t/f.T));r.scale.set(f.s.x*(1-.06*k),f.s.y*(1+.14*k),f.s.z*(1-.06*k));if(c?.head)c.head.rotation.x=Y(c.head.rotation.x,-.5,k)}}});
   return r0}}
+}
+
+/* ---- 11.6: E on a character, characters that stand inside each other, and a kill worth a pause. ---- */
+{
+const mvSafe=f=>{try{f()}catch(e){}};
+const mvId=e=>e.pwr||(e.t==="bandit"?null:BEASTP[e.t]);
+
+/** E: a thing with nothing to say no longer takes the key away from the person next to it. */
+{const f0=sD.prototype.findTarget;sD.prototype.findTarget=function(){const I=this.g.world.interactables,P=this.pos,off=[];
+  for(const o of I){if(o.kind!=="land"||o.gone||!o.prompt||Math.abs(o.x-P.x)>7||Math.abs(o.z-P.z)>7)continue;let ok=true;try{ok=!!o.prompt()}catch(e){}if(!ok){off.push([o,o.gone]);o.gone=true}}
+  const up=[];mvSafe(()=>{for(const f of this.g.earth.F){const o=f.it;if(o&&!o.gone&&Math.abs(o.x-P.x)<=4&&Math.abs(o.z-P.z)<=4){up.push([o,o.pri]);o.pri=(o.pri||0)+.9}}});
+  try{return f0.call(this)}finally{for(const[o,v]of off)o.gone=v;for(const[o,v]of up)o.pri=v}}}
+
+/** The spot where E works follows the body you see, not the place the person was meant to stand. */
+{const u0=Earth.prototype.update;Earth.prototype.update=function(dt){const r0=u0.call(this,dt);
+  mvSafe(()=>{for(const f of this.F){const r=f.c?.root;if(!r||!f.it)continue;r.getWorldPosition(mvW);f.it.x=mvW.x;f.it.z=mvW.z;f.it.y=mvW.y+1.1}});return r0}}
+
+/** Enemies: two bodies no longer stand in the same place. Only a gentle push on the ground, never through a wall. */
+{const u0=LD.prototype.update;LD.prototype.update=function(dt){const r0=u0.call(this,dt);
+  mvSafe(()=>{const L=this.list,P=this.g.player.pos,n=L.length;if(n<2||n>80)return;
+    for(let i=0;i<n;i++){const a=L[i];if(a.dead||a.net||a.rv||a.t==="drone"||Math.abs(a.pos.x-P.x)>70||Math.abs(a.pos.z-P.z)>70)continue;
+      for(let j=i+1;j<n;j++){const b=L[j];if(b.dead||b.net||b.rv||b.t==="drone")continue;const dx=b.pos.x-a.pos.x,dz=b.pos.z-a.pos.z;if(dx>1.3||dx<-1.3||dz>1.3||dz<-1.3)continue;
+        const d2=Math.hypot(dx,dz),R=(a.t==="brute"||b.t==="brute")?.95:.62;if(d2>=R)continue;
+        const nx=d2>1e-4?dx/d2:1,nz=d2>1e-4?dz/d2:0,p=(R-d2)*.5*Math.min(1,dt*5);
+        a.pos.x-=nx*p;a.pos.z-=nz*p;b.pos.x+=nx*p;b.pos.z+=nz*p;
+        if(a.m?.root){a.m.root.position.x=a.pos.x;a.m.root.position.z=a.pos.z}if(b.m?.root){b.m.root.position.x=b.pos.x;b.m.root.position.z=b.pos.z}}}});return r0}}
+
+/** A big one falls by your hand: the world slows for a breath, fireworks, a banner, your arms go up. */
+const mvBig=e=>!e.ally&&!e.net&&!e.bot&&!e.rv&&(e.elite||e.t==="brute"||TAKE[mvId(e)]);
+function mvCheer(g,e){
+  if(g.net?.on||g.match?.on||!mvBig(e))return;const now=performance.now();if(g.mvLast&&now-g.mvLast<8000)return;g.mvLast=now;
+  const P=g.powers,F=P.fxs(),ph=g.phone,q=e.pos.clone(),cols=["#ffd24a","#ff5a5a","#5fc8ff","#b6ff7a","#ff8cf0"];
+  const G=g.constructor;if(!G.mvw){G.mvw=1;const u0=G.prototype.update;G.prototype.update=function(dt){const s=this.mvSlow;if(s){const t=performance.now()-s.t0;if(t>=s.dur)this.mvSlow=null;else{const k=t/s.dur;dt*=s.s+(1-s.s)*k*k}}return u0.call(this,dt)}}
+  g.mvSlow={t0:performance.now(),dur:1000,s:.25};
+  P.ring(q.clone().setY(q.y+.2),"#ffd24a",4.2,.9);
+  for(let i=0;i<6;i++)P.later(i*.11,()=>F.burst(new d(q.x+(Math.random()-.5)*3.2,q.y+2+Math.random()*2.2,q.z+(Math.random()-.5)*3.2),cols[i%cols.length],ph?10:22,5.5,.3,.9));
+  g.ui.banner(String(e.D?.n||e.t).toUpperCase()+" DOWN","Well shot");
+  if(!g.player.ct)g.player.ct={k:"open",t:0,T:.95};
+  g.audio.play("level");g.player.shake=Math.max(g.player.shake||0,.22)}
+{const k0=LD.prototype.kill;LD.prototype.kill=function(A,B){const first=!A.dead,r0=k0.call(this,A,B);if(first&&B)mvSafe(()=>mvCheer(this.g,A));return r0}}
 }
 /* ---- 8.9: a computer's way of walking and a computer's screen ----
    A short press on a direction key is one step. Holding the key is a run and soon a sprint. Shift is the sprint at once. Caps Lock walks. */
