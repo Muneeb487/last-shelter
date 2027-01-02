@@ -6551,6 +6551,20 @@ function mvCheer(g,e){
   g.audio.play("level");g.player.shake=Math.max(g.player.shake||0,.22)}
 {const k0=LD.prototype.kill;LD.prototype.kill=function(A,B){const first=!A.dead,r0=k0.call(this,A,B);if(first&&B)mvSafe(()=>mvCheer(this.g,A));return r0}}
 }
+
+/* ---- 11.7: hostiles counter, top centre. The scope, hit marker, damage vignette and kill feed were already in the game. ---- */
+{
+const mvSafe=f=>{try{f()}catch(e){}};
+let el=null,n0=-1,tk=0,kills=0;
+const mk=()=>{const root=document.getElementById("ui")||document.body,e=document.createElement("div");e.id="mvhost";
+  e.style.cssText="position:absolute;top:10px;left:50%;transform:translateX(-50%);padding:5px 14px 4px;background:linear-gradient(#000a,#0006);border:1px solid #ffffff26;border-left:3px solid #ff5a4a;border-radius:3px;color:#f2f2f2;font:700 15px/1 Barlow Condensed,sans-serif;letter-spacing:.14em;text-transform:uppercase;text-shadow:0 1px 3px #000;pointer-events:none;opacity:0;transition:opacity .35s;z-index:3;white-space:nowrap";
+  e.innerHTML='HOSTILES <b style="color:#ff6a58;font-size:19px;letter-spacing:.04em;margin-left:4px">0</b>';root.appendChild(e);return e};
+const u0=LD.prototype.update;LD.prototype.update=function(dt){const r0=u0.call(this,dt);
+  mvSafe(()=>{tk+=dt;if(tk<.25)return;tk=0;const g=this.g;if(!el||!el.isConnected)el=mk();
+    if(g.net?.on||g.match?.on){el.style.opacity=0;return}
+    const P=g.player.pos;let n=0;for(const e of this.list){if(e.dead||e.ally||e.net||e.bot||e.rv)continue;if(Math.abs(e.pos.x-P.x)>140||Math.abs(e.pos.z-P.z)>140)continue;n++}
+    if(n!==n0){n0=n;el.lastChild.textContent=n;if(n>0){el.animate([{transform:"translateX(-50%) scale(1.18)"},{transform:"translateX(-50%) scale(1)"}],{duration:220})}}
+    el.style.opacity=n>0?1:0});return r0}}
 /* ---- 8.9: a computer's way of walking and a computer's screen ----
    A short press on a direction key is one step. Holding the key is a run and soon a sprint. Shift is the sprint at once. Caps Lock walks. */
 const DKSTEP=.78,DKHOLD=.17;
