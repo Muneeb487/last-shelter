@@ -6471,6 +6471,45 @@ const Back={
   /** The phone may have taken the picture memory away. If it does not come back by itself, open the game again at the same place. */
   gl(g){if(!this.lost)return;clearTimeout(this.gt);this.gt=setTimeout(()=>{if(this.lost&&!document.hidden&&g.renderer.getContext().isContextLost()){const o=this.read();o&&(o.tries=0,this.put(o));location.reload()}},2600)}
 };
+/* Motions. A power that is set free, a power that is taken, an enemy that is hit, an alien that wakes up to you.
+   Only looks and feel: nothing here changes damage, health or where anyone stands. Every piece is wrapped so a mistake here can never stop the game. */
+{
+const mvSafe=f=>{try{f()}catch(e){}};
+const mvOk=g=>g.S&&!g.match?.on&&["story","hardcore","endless","challenge"].includes(g.S.mode);
+const mvId=e=>e.pwr||(e.t==="bandit"?null:BEASTP[e.t]);
+const mvAlien=t=>t==="scout"||t==="brute"||t==="drone";
+
+/** An enemy that carries a power falls: a flash, a ring on the ground, a column of light going up. */
+function mvFlare(g,e){
+  if(e.ally||e.net||e.bot||!mvOk(g))return;const k=TAKE[mvId(e)];if(!k||!p[k])return;
+  const c=p[k].c,P=g.powers,F=P.fxs(),ph=g.phone,q=e.pos.clone(),t=q.clone().setY(q.y+1);
+  P.ball(t,"#ffffff",1.1,.18);P.ring(q.clone().setY(q.y+.25),c,3.4,.7);F.burst(t,c,ph?14:32,6.5,.26,.8);F.spiral(q,c,26,.8,3.4,1.1);
+  for(let i=1;i<5;i++)P.later(i*.08,()=>F.burst(new d(q.x,q.y+.8+i*.7,q.z),c,ph?4:9,2.4,.24,.5));
+  g.audio.play("discover",{pos:q,v:.55});g.player.shake=Math.max(g.player.shake||0,.18)}
+{const k0=LD.prototype.kill;LD.prototype.kill=function(A,B){const first=!A.dead,r0=k0.call(this,A,B);if(first&&B)mvSafe(()=>mvFlare(this.g,A));return r0}}
+
+/** The power is taken: the light runs from the core into the body, the arms open, a ring and a spiral close it. */
+function mvAbsorb(P,g,q,c){
+  const F=P.fxs(),ph=g.phone,n=ph?6:12;
+  for(let j=0;j<n;j++)P.later(j*.045,()=>{const u=(j+1)/n,me=g.player.pos;F.burst(new d(q.x+(me.x-q.x)*u,q.y+(me.y+1.15-q.y)*u+Math.sin(u*3.14)*.5,q.z+(me.z-q.z)*u),c,ph?3:7,1.6,.26,.4)});
+  P.later(n*.045,()=>{const me=g.player.pos;P.ring(me.clone().setY(me.y+.2),c,2.6,.65);F.spiral(me,c,30,1.1,2.4,1.1);F.burst(new d(me.x,me.y+1.2,me.z),"#ffffff",ph?10:22,5,.22,.5);g.player.shake=Math.max(g.player.shake||0,.3);g.audio.play("level")});
+  g.player.ct={k:"open",t:0,T:.95}}
+{const I=IC.prototype,t0=I.takeCore;I.takeCore=function(o){const gone=o.it.gone,g=this.g,q=o.G.position.clone(),c=p[o.k]?.c,r0=t0.call(this,o);if(!gone&&c)mvSafe(()=>mvAbsorb(this,g,q,c));return r0}}
+
+/** A hit: the body is pushed back and the spine bends for a moment. */
+{const d0=LD.prototype.damage;LD.prototype.damage=function(A,B,w,Q){const hp=A.hp,r0=d0.call(this,A,B,w,Q);
+  if(!A.dead&&A.hp<hp-.5&&w&&A.m?.root&&!A.rv)mvSafe(()=>{const dx=A.pos.x-w.x,dz=A.pos.z-w.z,L=Math.hypot(dx,dz)||1;A.fl={t:0,T:Math.min(.26,.11+B/380),x:dx/L,z:dz/L,a:Math.min(1,.35+B/110)}});return r0}}
+
+/** Every frame: the hit jolt, and the alien that has just found you rears up and roars. */
+{const u0=LD.prototype.update;LD.prototype.update=function(dt){const r0=u0.call(this,dt);
+  for(const e of this.list)mvSafe(()=>{const r=e.m?.root;if(!r)return;const c=e.m.c;
+    if(e.fl&&!e.rv){const f=e.fl;f.t+=dt;if(f.t>=f.T)e.fl=null;else{const k=Math.sin(Math.PI*f.t/f.T)*f.a;r.position.x+=f.x*.16*k;r.position.z+=f.z*.16*k;r.position.y-=.04*k;if(c?.spine&&!e.dead)c.spine.rotation.x=Y(c.spine.rotation.x,-.34,k)}}
+    if(mvAlien(e.t)&&!e.dead&&!e.ally){
+      if(e.st==="hunt"&&e.mv0!=="hunt"&&!e.rr&&!e.net){e.rr={t:0,T:.75,s:r.scale.clone()};const g=this.g,P=g.powers,F=P.fxs(),h=new d(e.pos.x,e.pos.y+1.4,e.pos.z);P.ring(e.pos.clone().setY(e.pos.y+.2),"#b6ff7a",2.2,.5);F.burst(h,"#b6ff7a",g.phone?6:12,3,.2,.45);g.audio.play("alert",{pos:e.pos,v:.5})}
+      e.mv0=e.st}
+    if(e.rr){const f=e.rr;f.t+=dt;if(f.t>=f.T){r.scale.copy(f.s);e.rr=null}else{const k=Math.sin(Math.PI*Math.min(1,f.t/f.T));r.scale.set(f.s.x*(1-.06*k),f.s.y*(1+.14*k),f.s.z*(1-.06*k));if(c?.head)c.head.rotation.x=Y(c.head.rotation.x,-.5,k)}}});
+  return r0}}
+}
 /* ---- 8.9: a computer's way of walking and a computer's screen ----
    A short press on a direction key is one step. Holding the key is a run and soon a sprint. Shift is the sprint at once. Caps Lock walks. */
 const DKSTEP=.78,DKHOLD=.17;
